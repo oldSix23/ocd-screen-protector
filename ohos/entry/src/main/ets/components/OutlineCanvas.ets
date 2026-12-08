@@ -8,6 +8,7 @@ export struct OutlineCanvas {
   @Prop @Watch('redraw') insetOffsetPx: number = 0;
   @Prop @Watch('redraw') cornerRadiusPx: number = 96;
   @Prop @Watch('redraw') showOutline: boolean = true;
+  @Prop @Watch('redraw') showCenterAxis: boolean = false;
 
   private settings: RenderingContextSettings = new RenderingContextSettings(true);
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
@@ -36,7 +37,23 @@ export struct OutlineCanvas {
     // 1. 屏幕外圈圆角轮廓
     this.drawRoundedRect(insetVp, insetVp, w - insetVp * 2, h - insetVp * 2, radiusVp);
 
-    // 2. 顶部挖孔 / 药丸轮廓（基于 display.getCutoutInfo）
+    // 2. 可选中心对齐十字虚线（适合无黑边全透明膜 / 水凝膜居中对齐）
+    if (this.showCenterAxis) {
+      this.ctx.save();
+      this.ctx.strokeStyle = this.lineColorHex;
+      this.ctx.globalAlpha = 0.34;
+      this.ctx.lineWidth = 1 / dpr;
+      this.ctx.setLineDash([6, 6]);
+      this.ctx.beginPath();
+      this.ctx.moveTo(w / 2, 0);
+      this.ctx.lineTo(w / 2, h);
+      this.ctx.moveTo(0, h / 2);
+      this.ctx.lineTo(w, h / 2);
+      this.ctx.stroke();
+      this.ctx.restore();
+    }
+
+    // 3. 顶部挖孔 / 药丸轮廓（基于 display.getCutoutInfo）
     for (const r of this.geometry.cutoutRects) {
       const rx = r.left / dpr;
       const ry = r.top / dpr;

@@ -73,6 +73,9 @@ class PreferencesStore(context: Context) {
     )
         private set
 
+    var showCenterAxis by mutableStateOf(prefs.getBoolean("show_center_axis", false))
+        private set
+
     var autoMaxBrightness by mutableStateOf(prefs.getBoolean("auto_max_brightness", true))
         private set
 
@@ -110,6 +113,11 @@ class PreferencesStore(context: Context) {
         val safe = if (capabilities.supportsLevelOverlay) value else false
         showLevelOverlay = safe
         prefs.edit().putBoolean("show_level", safe).apply()
+    }
+
+    fun updateShowCenterAxis(value: Boolean) {
+        showCenterAxis = value
+        prefs.edit().putBoolean("show_center_axis", value).apply()
     }
 
     fun updateAutoMaxBrightness(value: Boolean) {

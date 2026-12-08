@@ -1,18 +1,20 @@
 # 强迫症贴膜 (OCD Screen Protector)
 
-> **一款不到 0.2 MB 的极简原生贴膜辅助工具** —— 打开即可在屏幕真实物理边缘画出精准对位轮廓，擦屏不误触、贴歪一眼看穿、贴完直接定量测黑边挡没挡屏。
+> **一款不到 1 MB 的三端纯原生贴膜与开箱验屏工具** —— 覆盖黑边钢化膜、无黑边全透明膜、水凝软膜、UV 光固膜与新机开箱验屏全场景；自动读取手机真实屏幕轮廓，擦屏不误触、贴歪一眼看穿、贴完定量测挡屏与气泡。
 
 ---
 
 ## 第一部分：它是干嘛的？解决什么问题？
 
-自己给手机贴膜（尤其是极窄边框的黑边膜、3D 热弯膜、UV 胶水膜）时，经常遇到几个让人抓狂的问题：
+无论你贴的是**带黑边的全屏钢化膜**，还是**无黑边全透明膜 / 水凝软膜 / UV 光固膜**，自己动手时都绕不开下面几个痛点：
 
-- **擦屏幕总是误触乱跳**：在相册里全屏看一张对位图，湿巾一擦、除尘贴一拍，页面就缩回去了；
-- **满网找对应机型的测试图**：不同手机的 R 角弧度、灵动岛/挖孔位置都不一样，网上的静态图往往被压缩发虚或对不齐；
-- **清灰、对位、验黑边来回切**：清完灰再摸屏幕切图又把玻璃摸脏；贴完也不知道黑边到底吃掉了几毫米屏幕。
+- **擦屏幕总是误触乱跳**：拿相册全屏看对位图，酒精棉一擦、除尘贴一拍，界面就缩回或跳走了；清完灰再摸屏幕切图，玻璃又脏了；
+- **满网找机型图还不准**：每台手机的 R 角弧度、挖孔/灵动岛/刘海位置各不相同，网图被压缩糊边，黑边膜贴完依然一边吃屏一边漏光；
+- **无黑边膜 / 水凝膜容易贴斜**：全透明膜没有黑边做视觉参照，稍微贴歪就会一边露大缝、一边顶手机壳；
+- **UV 胶水膜放不平容易溢胶**：桌面稍微倾斜 1~2°，液态 UV 胶就会流偏甚至渗进听筒和按键缝隙；
+- **开箱验屏 & 贴后验收割裂**：新机到手想查坏点/绿屏、贴完膜想照气泡/白边、想测黑边到底吃掉了几毫米，得反复找好几个工具。
 
-**「强迫症贴膜」把整套流程收进一个开箱即用的极简工具里：**
+**「强迫症贴膜」把这些高频痛点一次性收拢进一个零配置、打开即用的极简工具里：**
 
 ![痛点与解决方案对比](docs/images/hero-overview.svg)
 
@@ -20,70 +22,70 @@
 
 ![三大核心界面一览](docs/images/screens-showcase.svg)
 
-### 极简 3 步贴出零挡屏好膜
+### 极简 3 步：从开箱验屏到完美贴膜
 
-1. **打开即预览**：首页背景就是实时紧贴你手机物理边缘的 **R 角 + 灵动岛/挖孔轮廓线**，可直接一键选线色（白 / 荧光绿 / 红）、线宽（`1px / 2px / 3px`）以及是否打开 **十字水平仪**（贴 UV 膜防胶水流偏）。
-2. **点击「进入贴膜模式」一屏搞定**：
-   - 自动提亮屏幕并锁定常亮，**屏内屏蔽所有单指点击与擦拭滑动**，放心拿酒精棉和除尘贴擦；
-   - 画面 99% 面积本身就是 OLED 纯黑，绝大多数人直接一屏完成清灰 + 悬空对位 + 落膜；
-   - 想消除边角细线眩光做 **100% 纯黑终极查灰**？**按一下任意音量键**即可免触碰秒隐线条，再按一下恢复；
-   - 贴完后 **双指静止长按屏幕 1 秒**（或 1.2 秒内连按 3 次音量键）退出，系统亮度与音量自动还原。
-3. **点击「贴后验收」定量验货**：
-   - **挡屏标尺**：自动按本机真实 PPI 画出四周 `1 / 2 / 4 / 6 / 8 px` 彩色参考线并换算毫米（`mm`），最外圈 `1px` 绿线完整可见 = **零挡屏**；
-   - **纯白照气泡**：一键最高亮度纯白屏，微小气泡、白边、彩虹纹无所遁形。
+1. **打开即预览（所见即所得）**  
+   首页背景实时画出紧贴你手机物理显示区（AA 区）边缘的 **R 角 + 顶部挖孔/灵动岛/刘海轮廓线**，无需找图或选机型；可直接切换线色（纯白 / 荧光绿 / 红）、线宽（`1px / 2px / 3px`）、开启 **十字水平仪**（贴 UV 膜防流偏），或在设置中打开 **中心对齐十字虚线**（无黑边/水凝膜防贴斜）。
+2. **点击「进入贴膜模式」一屏搞定清灰与对位**  
+   - 自动提亮并保持常亮，**屏内屏蔽所有单指点击与擦拭滑动**，放心拿湿巾、除尘贴、刮板反复操作；
+   - 画面 99% 面积本身就是 OLED 纯黑，直接一屏完成清灰 + 悬空对位 + 落膜；
+   - 需要消除边角细线眩光做 **100% 纯黑终极查灰** 时，支持免触碰秒隐线条（默认按任意音量键；iOS 同样支持 **离线语音口令**、**轻敲桌面两下**、以及配备实体操作按钮机型的 **Action Button 快捷联动**）；
+   - 贴完后 **双指静止长按屏幕 1 秒**（或 1.2 秒内连按 3 次音量键 / 语音说「退出」）安全退出，亮度与音量自动还原。
+3. **点击「贴后验收」一站验货**  
+   - **挡屏标尺**：按本机真实 PPI 动态绘制 `1 / 2 / 4 / 6 / 8 px` 分层参考线并换算毫米（`mm`），最外圈 `1px` 绿线完整可见 = **零挡屏**；
+   - **照气泡**：100% 最高亮度纯白屏，微小气泡、白边、彩虹纹一眼看穿；
+   - **查灰验屏**：支持 **纯黑查灰 + 红 / 绿 / 蓝 / 灰阶** 坏点、偏色与抹布屏检测，新机开箱也能直接用。
 
-### 如何下载并安装（iOS 侧载 + Android 直装）
+### 下载与安装（直接去 Releases 下载安装包）
 
-> **无 Mac / 无 Android Studio 也能装**：本仓库通过 GitHub Actions 云端自动构建 **iOS 未签名 `.ipa`（~180 KB）** 与 **Android 可安装 `.apk`（~932 KB）**。
+👉 **[点击前往 Releases 页面下载最新版本安装包](../../releases/latest)**
 
-- **Android（Android 8.0+，推荐 Android 12+ 享原生 R 角与挖孔路径）**：
-  1. 进入 **[Build Android APK](../../actions/workflows/android-apk.yml)** 最新一次绿色构建；
-  2. 在底部 **Artifacts** 下载 `OCDScreenProtector-android-apk`，解压得到 `OCDScreenProtector-android.apk` 直接安装即可。
-- **iOS（iOS 16.0+ 侧载，兼容巨魔与 iPhone 16 Pro / iOS 27）**：
-  1. 进入 **[Build iOS Unsigned IPA](../../actions/workflows/ios-sideload-ipa.yml)** 最新一次绿色构建；
-  2. 下载 `OCDScreenProtector-sideload-ipa` 解压得到 `OCDScreenProtector-sideload-unsigned.ipa`；
-  3. **TrollStore（巨魔用户）**直接导入永久免签；**Sideloadly / AltStore / SideStore** 用免费 Apple ID 签名装机后信任证书即可。
-- **HarmonyOS NEXT（纯血鸿蒙 5.0+）**：使用华为 **DevEco Studio 5.0+** 打开仓库内 `ohos/` 目录签名编译 `.hap` 即可真机运行。
+- **Android（Android 8.0+，推荐 Android 12+）**：下载 `OCDScreenProtector-android.apk`（仅 **~930 KB**）直接点击安装即可；
+- **iOS（iOS 16.0+ 侧载）**：下载 `OCDScreenProtector-sideload-unsigned.ipa`（仅 **~185 KB**）：
+  - **TrollStore（巨魔用户）**：直接导入 `.ipa` 永久免签安装；
+  - **Sideloadly / AltStore / SideStore（所有 iOS 16+ 机型）**：用免费 Apple ID 签名侧载安装，在「设置 → 通用 → VPN 与设备管理」信任证书即可使用；
+- **HarmonyOS NEXT（纯血鸿蒙 5.0+）**：源码已内置在 `ohos/` 目录，使用华为 DevEco Studio 5.0+ 签名编译 `.hap` 即可真机运行。
 
 ---
 
-## 第二部分：技术架构与使用细节
+## 第二部分：技术架构与工程细节
 
-### 1. 多端推进规划（纯原生 Monorepo）
+### 1. 纯原生 Monorepo 架构
 
-本应用界面极简（仅 3 页），核心价值几乎全在底层屏幕几何、物理像素对齐、按键拦截与防误触系统能力上，因此采用 **各端纯原生 Monorepo**，保证极致轻量化与零妥协的硬件贴合度：
+本工具界面极简（仅 3 页），核心价值几乎全在系统底层硬件能力（真实连续曲率 R 角、原生挖孔 `Path`、物理按键拦截、边缘手势防误触、端侧语音与传感器），因此采用 **三端各自纯原生 Monorepo**，保证极致轻量化与零妥协贴合度：
 
-| 平台目录 | 技术栈 | 当前状态 | 包体参考 | 核心原生优势 |
+| 平台目录 | 技术栈 | 当前状态 | 安装包体积 | 核心原生能力 |
 | :--- | :--- | :--- | :--- | :--- |
-| `ios/` | SwiftUI + UIKit + XcodeGen | **M1 已完成（云端出 `.ipa`）** | **~180 KB** | 连续曲率 Squircle R 角、侧载直读 `_displayCornerRadius` 与无感锚点音量键 |
-| `android/` | Kotlin + Jetpack Compose | **M2 已完成（云端出 `.apk`）** | **~932 KB** | Android 12+ 原生 `RoundedCorner` + `DisplayCutout.getCutoutPath()`、真正无弹窗音量键拦截 |
-| `ohos/` | ArkTS + ArkUI | **M3 源码已完成** | ~1 MB | 原生 `@ohos.display.getCutoutInfo()` 与 `@kit.SensorServiceKit` |
+| `ios/` | SwiftUI + UIKit + AppIntents + Speech | **已完成（Releases 提供 `.ipa`）** | **~185 KB** | 连续曲率 Squircle R 角、无感锚点音量键、端侧离线语音口令、Action Button 快捷指令 |
+| `android/` | Kotlin + Jetpack Compose + R8 | **已完成（Releases 提供 `.apk`）** | **~930 KB** | Android 12+ 原生 `RoundedCorner` + `DisplayCutout.getCutoutPath()`、真正无弹窗音量键拦截 |
+| `ohos/` | ArkTS + ArkUI（Stage 模型） | **源码已完成** | ~1 MB | 原生 `@ohos.display.getCutoutInfo()` 与 `@kit.SensorServiceKit` |
 
 ### 2. 分发渠道与能力自动裁剪矩阵
 
-遵循 **能力驱动裁剪（Capability-Driven UI）** 原则：当前设备或渠道不支持的选项在界面中彻底隐藏，绝不展示无效开关。
+遵循 **能力驱动裁剪（Capability-Driven UI）** 原则：当前设备硬件、系统或分发渠道不支持的选项在界面中**彻底隐藏**，绝不向用户展示无效按钮。
 
-| 能力 | iOS 侧载版（`Sideload`） | iOS 上架版（`AppStore`） | Android（已完成） | HarmonyOS NEXT（已完成） |
+| 能力 | iOS 侧载版（`Sideload`） | iOS 上架版（`AppStore`） | Android | HarmonyOS NEXT |
 | :--- | :--- | :--- | :--- | :--- |
-| **R 角曲率来源** | 直读硬件 `_displayCornerRadius` + 机型表兜底 | 机型精确圆角表（零私有 API） | `Display.getRoundedCorner()` | 系统圆角 / 通用兜底 |
-| **免触控显隐线条** | **按任意音量键**（默认）/ 轻敲桌面两下 | **轻敲桌面两下**（零权限）+ 规划离线语音 & Action Button | **按任意音量键**（原生拦截不弹条） | **按任意音量键** |
-| **编译期代码隔离** | 定义 `SIDELOAD_BUILD` 宏 | **完全不编入**音量键监听与私有 KVC 代码 | — | — |
-| **强力防退（防抹布猛擦）** | 内置 3 步「引导式访问」指南 | 同左 | 高级可选 `startLockTask()` 屏幕固定 | 不展示无效入口 |
+| **R 角曲率来源** | 直读硬件 `_displayCornerRadius` + 机型表兜底 | 机型精确圆角表（零私有 API） | `WindowInsets.getRoundedCorner()` | 系统圆角 / 可调校准 |
+| **顶部挖孔/灵动岛** | 安全区动态识别灵动岛 / 刘海 | 同左 | `DisplayCutout.getCutoutPath()` 精确路径 | `display.getCutoutInfo()` |
+| **免触控显隐线条** | **按任意音量键**（默认）<br>同步开放 **离线语音口令 / 轻敲桌面 / Action Button** 供真机验证 | **轻敲桌面两下**（零权限默认）<br>可选 **离线语音口令** & **Action Button** | **按任意音量键**（原生拦截不弹条）<br>可选 **轻敲桌面两下** | **轻敲桌面两下** |
+| **编译期隔离** | 定义 `SIDELOAD_BUILD` 宏 | **编译期彻底剔除**音量键与私有 KVC 代码 | — | — |
+| **强力防退（防抹布猛擦）** | 内置 3 步「引导式访问」指南 | 同左 | 高级可选 `startLockTask()` 屏幕固定（退出自动解固定） | 不展示无效入口 |
 
-### 3. 关键工程实现细节（iOS）
+### 3. 关键工程实现亮点
 
-- **物理像素精确对齐**：使用 `@Environment(\.displayScale)` 按 `physicalPx / displayScale` 计算线宽，并以 `RoundedRectangle(style: .continuous).strokeBorder(...)` 向内严格描边，内缩偏移时同步等比收缩半径保持绝对同心。
-- **无感锚点音量键监听（仅 `#if SIDELOAD_BUILD`）**：激活 `.ambient + .mixWithOthers` 音频会话（不打断背景音乐），直接锚定用户当前音量（仅当原本在 0% 静音或 100% 满音量极端边界时才微移至 12% / 88% 留出检测余量），进入时不再突然跳高音量，退出时自动还原。
-- **硬件级多指防误触退出**：基于 UIKit `UIViewRepresentable` 独立追踪每个触控点初始坐标，单指点击/擦拭全吞噬；仅当 2 根手指同时静止按住 1 秒（期间任一手指位移 > 12pt 即作废）才触发退出。
-- **防误触与转场安全**：使用 `.fullScreenCover` 独立呈现贴膜页，待转场落稳后激活 `.defersSystemGestures(on: .all)`、`.persistentSystemOverlays(.hidden)` 与亮度托管，切后台或退出第一时间恢复用户原亮度。
+- **物理像素精确对齐**：三端均按屏幕 `displayScale / density` 计算精确 `1px / 2px / 3px` 物理线宽并向内描边；微内缩补偿（适配曲面/微曲屏折射）时同步等比收缩圆角半径，保持绝对同心。
+- **无感锚点音量键（iOS 侧载 `#if SIDELOAD_BUILD`）**：直接锚定用户当前系统音量（仅当原本顶死在 `0%` 或 `100%` 边缘时微移至 `12%` / `88%`），进入贴膜模式不再突然跳变音量，退出自动还原。
+- **端侧离线语音口令（iOS `SFSpeechRecognizer`）**：复用系统端侧语音模型（不联网、不增包体），仅在用户主动选择语音模式并进入贴膜态时按需申请权限，支持自动续接 60 秒识别超时。
+- **官方 Action Button 联动（iOS `AppIntents`）**：注册 `ToggleOutlineActionIntent` 与 `OCDAppShortcuts`，支持实体操作按钮的机型可直接在系统设置绑定「显隐贴膜轮廓线」，贴膜前台态按下即无闪屏瞬切。
+- **硬件级双指静止防误触退出**：独立追踪每个触控点初始坐标，单指点击/擦拭/手掌全吞噬；仅 2 指同时静止按住 1 秒（任一手指位移 > 12pt/dp 即作废）才退出。
 
-### 4. 本地开发与手动触发云端构型
+### 4. 开发者本地开发与自动发版
 
-- **云端构建指定变体**：在 GitHub Actions 页面点击 `Run workflow` 可手动选择构建 `sideload` 或 `appstore` 变体；每次推送默认同时校验 `AppStore` 编译通过并产出 `Sideload` 无签名 `.ipa`。
-- **Mac 本地打开 Xcode 工程**：
-  ```bash
-  cd ios
-  brew install xcodegen
-  xcodegen generate
-  open OCDScreenProtector.xcodeproj
-  ```
+- **自动构建与发版流水线**：
+  - 推送 `v*` 标签（如 `git tag v1.1.0 && git push origin v1.1.0`）或在 Actions 手动运行 `Release Multi-Platform`，自动并行构建 **Android `.apk` + iOS `.ipa`** 并发布到 GitHub Releases；
+  - 日常提交自动触发 `Build iOS Unsigned IPA`（同时校验 `AppStore` 变体编译）与 `Build Android APK`。
+- **本地打开工程**：
+  - **iOS（macOS）**：`cd ios && brew install xcodegen && xcodegen generate && open OCDScreenProtector.xcodeproj`
+  - **Android**：使用 Android Studio 打开 `android/`，或执行 `cd android && gradle assembleRelease`
+  - **HarmonyOS NEXT**：使用 DevEco Studio 5.0+ 打开 `ohos/`

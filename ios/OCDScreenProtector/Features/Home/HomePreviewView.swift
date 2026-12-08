@@ -27,7 +27,8 @@ struct HomePreviewView: View {
                 insetOffsetPx: prefs.insetOffsetPx,
                 cornerRadiusOverridePt: activeCornerRadiusOverride,
                 cutoutVerticalAdjustPt: CGFloat(prefs.cutoutVerticalAdjustPt),
-                showOutline: true
+                showOutline: true,
+                showCenterAxis: prefs.showCenterAxis
             )
 
             // 2. 开启水平仪时，背景同步实时预览水平仪

@@ -6,12 +6,20 @@ import { OcclusionRuler } from '../components/OcclusionRuler';
 import { LevelOverlay } from '../components/LevelOverlay';
 
 type AppMode = 'home' | 'applying' | 'inspect';
-type InspectTab = 'ruler' | 'white' | 'black';
+type InspectTab = 'ruler' | 'white' | 'screenTest';
 
 interface ColorOption {
   label: string;
   hex: string;
 }
+
+const SCREEN_TEST_COLORS: ColorOption[] = [
+  { label: '纯黑查灰', hex: '#000000' },
+  { label: '红', hex: '#FF0000' },
+  { label: '绿', hex: '#00FF00' },
+  { label: '蓝', hex: '#0000FF' },
+  { label: '灰阶', hex: '#808080' }
+];
 
 const COLOR_OPTIONS: ColorOption[] = [
   { label: '纯白', hex: '#FFFFFF' },
@@ -24,11 +32,13 @@ const COLOR_OPTIONS: ColorOption[] = [
 struct Index {
   @State mode: AppMode = 'home';
   @State inspectTab: InspectTab = 'ruler';
+  @State screenTestHex: string = '#000000';
   @State showInspectControls: boolean = true;
 
   @State lineColorHex: string = '#FFFFFF';
   @State lineWidthPx: number = 2;
   @State showLevel: boolean = false;
+  @State showCenterAxis: boolean = false;
   @State autoBrightness: boolean = true;
   @State insetOffsetPx: number = 0;
   @State cornerRadiusPx: number = 96;
@@ -195,7 +205,8 @@ struct Index {
           lineWidthPx: this.lineWidthPx,
           insetOffsetPx: this.insetOffsetPx,
           cornerRadiusPx: this.cornerRadiusPx,
-          showOutline: true
+          showOutline: true,
+          showCenterAxis: this.showCenterAxis
         })
 
         // 首页中央极简控制卡
@@ -299,6 +310,16 @@ struct Index {
           if (this.showAdvancedPanel) {
             Column({ space: 10 }) {
               Row() {
+                Text('中心对齐十字虚线（无黑边膜）').fontSize(12).fontColor('#CCFFFFFF')
+                Blank()
+                Toggle({ type: ToggleType.Switch, isOn: this.showCenterAxis })
+                  .selectedColor('#22FF88')
+                  .onChange((isOn: boolean) => {
+                    this.showCenterAxis = isOn;
+                  })
+              }.width('100%')
+
+              Row() {
                 Text(`轮廓微内缩：${this.insetOffsetPx} px`).fontSize(12).fontColor('#CCFFFFFF')
                 Blank()
                 Slider({ value: this.insetOffsetPx, min: 0, max: 6, step: 1 })
@@ -334,7 +355,8 @@ struct Index {
           lineWidthPx: this.lineWidthPx,
           insetOffsetPx: this.insetOffsetPx,
           cornerRadiusPx: this.cornerRadiusPx,
-          showOutline: this.showOutlineInApplying
+          showOutline: this.showOutlineInApplying,
+          showCenterAxis: this.showCenterAxis
         })
 
         if (this.showOutlineInApplying && this.showLevel) {
@@ -393,53 +415,75 @@ struct Index {
           } else if (this.inspectTab === 'white') {
             Column().width('100%').height('100%').backgroundColor('#FFFFFF')
           } else {
-            Column().width('100%').height('100%').backgroundColor('#000000')
+            Column().width('100%').height('100%').backgroundColor(this.screenTestHex)
           }
 
           if (this.showInspectControls) {
-            Row({ space: 6 }) {
-              Text('挡屏标尺')
-                .fontSize(12)
-                .fontColor(this.inspectTab === 'ruler' ? '#000000' : '#E0FFFFFF')
-                .padding({ left: 12, right: 12, top: 8, bottom: 8 })
-                .backgroundColor(this.inspectTab === 'ruler' ? '#FFFFFF' : Color.Transparent)
-                .borderRadius(16)
-                .onClick(() => {
-                  this.inspectTab = 'ruler';
-                  this.applyWindowState(true, this.autoBrightness ? 0.92 : -1);
-                })
+            Column({ space: 10 }) {
+              if (this.inspectTab === 'screenTest') {
+                Row({ space: 6 }) {
+                  ForEach(SCREEN_TEST_COLORS, (c: ColorOption) => {
+                    Text(c.label)
+                      .fontSize(11)
+                      .fontColor(this.screenTestHex === c.hex ? '#000000' : '#E0FFFFFF')
+                      .padding({ left: 9, right: 9, top: 6, bottom: 6 })
+                      .backgroundColor(this.screenTestHex === c.hex ? '#FFFFFF' : '#B8000000')
+                      .borderRadius(14)
+                      .onClick(() => {
+                        this.screenTestHex = c.hex;
+                        this.applyWindowState(true, c.hex === '#000000' ? -1 : 0.95);
+                      })
+                  })
+                }
+                .padding(5)
+                .backgroundColor('#B0000000')
+                .borderRadius(20)
+              }
 
-              Text('纯白照气泡')
-                .fontSize(12)
-                .fontColor(this.inspectTab === 'white' ? '#000000' : '#E0FFFFFF')
-                .padding({ left: 12, right: 12, top: 8, bottom: 8 })
-                .backgroundColor(this.inspectTab === 'white' ? '#FFFFFF' : Color.Transparent)
-                .borderRadius(16)
-                .onClick(() => {
-                  this.inspectTab = 'white';
-                  this.applyWindowState(true, 1.0);
-                })
+              Row({ space: 6 }) {
+                Text('挡屏标尺')
+                  .fontSize(12)
+                  .fontColor(this.inspectTab === 'ruler' ? '#000000' : '#E0FFFFFF')
+                  .padding({ left: 12, right: 12, top: 8, bottom: 8 })
+                  .backgroundColor(this.inspectTab === 'ruler' ? '#FFFFFF' : Color.Transparent)
+                  .borderRadius(16)
+                  .onClick(() => {
+                    this.inspectTab = 'ruler';
+                    this.applyWindowState(true, this.autoBrightness ? 0.92 : -1);
+                  })
 
-              Text('纯黑查灰')
-                .fontSize(12)
-                .fontColor(this.inspectTab === 'black' ? '#000000' : '#E0FFFFFF')
-                .padding({ left: 12, right: 12, top: 8, bottom: 8 })
-                .backgroundColor(this.inspectTab === 'black' ? '#FFFFFF' : Color.Transparent)
-                .borderRadius(16)
-                .onClick(() => {
-                  this.inspectTab = 'black';
-                  this.applyWindowState(true, -1);
-                })
+                Text('照气泡')
+                  .fontSize(12)
+                  .fontColor(this.inspectTab === 'white' ? '#000000' : '#E0FFFFFF')
+                  .padding({ left: 12, right: 12, top: 8, bottom: 8 })
+                  .backgroundColor(this.inspectTab === 'white' ? '#FFFFFF' : Color.Transparent)
+                  .borderRadius(16)
+                  .onClick(() => {
+                    this.inspectTab = 'white';
+                    this.applyWindowState(true, 1.0);
+                  })
 
-              Text('✕')
-                .fontSize(14)
-                .fontColor('#FFFFFF')
-                .padding({ left: 10, right: 10, top: 6, bottom: 6 })
-                .onClick(() => this.exitToHome())
+                Text('查灰验屏')
+                  .fontSize(12)
+                  .fontColor(this.inspectTab === 'screenTest' ? '#000000' : '#E0FFFFFF')
+                  .padding({ left: 12, right: 12, top: 8, bottom: 8 })
+                  .backgroundColor(this.inspectTab === 'screenTest' ? '#FFFFFF' : Color.Transparent)
+                  .borderRadius(16)
+                  .onClick(() => {
+                    this.inspectTab = 'screenTest';
+                    this.applyWindowState(true, this.screenTestHex === '#000000' ? -1 : 0.95);
+                  })
+
+                Text('✕')
+                  .fontSize(14)
+                  .fontColor('#FFFFFF')
+                  .padding({ left: 10, right: 10, top: 6, bottom: 6 })
+                  .onClick(() => this.exitToHome())
+              }
+              .padding(6)
+              .backgroundColor('#CC000000')
+              .borderRadius(24)
             }
-            .padding(6)
-            .backgroundColor('#CC000000')
-            .borderRadius(24)
             .margin({ bottom: 32 })
           }
         }

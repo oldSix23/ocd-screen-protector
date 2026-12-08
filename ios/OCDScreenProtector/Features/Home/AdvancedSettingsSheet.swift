@@ -8,6 +8,7 @@ struct AdvancedSettingsSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var showGuidedAccessGuide = false
+    @State private var showActionButtonGuide = false
 
     private var hasDynamicIsland: Bool {
         if case .dynamicIsland = geometry.cutoutStyle(safeAreaTop: safeAreaTop) {
@@ -19,9 +20,18 @@ struct AdvancedSettingsSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                // 1. 屏幕与防误触
+                // 1. 屏幕辅助与防误触
                 Section {
                     Toggle("贴膜时自动拉高亮度", isOn: $prefs.autoMaxBrightness)
+
+                    Toggle(isOn: $prefs.showCenterAxis) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("中心对齐十字虚线")
+                            Text("适合无黑边全透明膜、水凝软膜居中对齐")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
 
                     Button {
                         showGuidedAccessGuide = true
@@ -41,7 +51,7 @@ struct AdvancedSettingsSheet: View {
                         }
                     }
                 } header: {
-                    Text("防误触与显示")
+                    Text("辅助线与防误触")
                 }
 
                 // 2. 免触控切换方式（仅展示当前构建变体与硬件合法可用的项）
@@ -54,16 +64,31 @@ struct AdvancedSettingsSheet: View {
                         }
                         .pickerStyle(.inline)
                         .labelsHidden()
+
+                        // 仅在配备实体「操作按钮」的机型上展示绑定指南
+                        if prefs.capabilities.supportsActionButton {
+                            Button {
+                                showActionButtonGuide = true
+                            } label: {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("操作按钮（Action Button）联动")
+                                            .foregroundStyle(.primary)
+                                        Text("通过官方快捷指令绑定侧边操作按钮，免碰屏瞬切")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .font(.caption)
+                                        .foregroundStyle(.tertiary)
+                                }
+                            }
+                        }
                     } header: {
                         Text("免碰屏幕显隐线条")
                     } footer: {
-                        if prefs.triggerMode == .volumeKey {
-                            Text("贴膜模式下按任意音量键秒切纯黑/轮廓；1.2 秒内连按 3 次音量键可直接退出。退出时自动恢复原音量。")
-                        } else if prefs.triggerMode == .deskTap {
-                            Text("手机平放桌面时，轻敲手机旁桌面或金属中框两下即可显隐轮廓线（零权限）。")
-                        } else {
-                            Text("保持极简一屏贴膜，全程不响应额外切换动作。")
-                        }
+                        triggerFooterText
                     }
                 }
 
@@ -129,7 +154,7 @@ struct AdvancedSettingsSheet: View {
                     HStack {
                         Text("当前版本")
                         Spacer()
-                        Text("v1.0.0 · \(prefs.capabilities.channel.displayName)")
+                        Text("v1.1.0 · \(prefs.capabilities.channel.displayName)")
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -146,6 +171,23 @@ struct AdvancedSettingsSheet: View {
             .sheet(isPresented: $showGuidedAccessGuide) {
                 GuidedAccessGuideSheet(showVolumeTip: prefs.capabilities.supportsVolumeKeyTrigger)
             }
+            .sheet(isPresented: $showActionButtonGuide) {
+                ActionButtonGuideSheet()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var triggerFooterText: some View {
+        switch prefs.triggerMode {
+        case .volumeKey:
+            Text("贴膜模式下按任意音量键秒切纯黑/轮廓（自动锚定当前音量不跳变）；1.2 秒内连按 3 次音量键可直接退出。")
+        case .deskTap:
+            Text("手机平放桌面时，轻敲手机旁桌面或金属中框两下即可显隐轮廓线（零权限）。")
+        case .offlineVoice:
+            Text("仅进入贴膜模式后在设备端离线识别中文口令：说「切换 / 黑屏 / 轮廓」显隐线条，说「退出」返回首页（全程不上传音频）。")
+        case .none:
+            Text("保持极简一屏贴膜，全程不响应额外切换动作。")
         }
     }
 }

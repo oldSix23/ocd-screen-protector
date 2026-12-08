@@ -84,7 +84,8 @@ fun HomePreviewScreen(
             lineWidthPx = prefs.lineWidthPx,
             insetOffsetPx = prefs.insetOffsetPx,
             manualCornerRadiusPx = cornerOverride,
-            showOutline = true
+            showOutline = true,
+            showCenterAxis = prefs.showCenterAxis
         )
 
         // 2. 开启水平仪时背景同步预览

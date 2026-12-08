@@ -108,7 +108,8 @@ fun ApplyingModeScreen(
             lineWidthPx = prefs.lineWidthPx,
             insetOffsetPx = prefs.insetOffsetPx,
             manualCornerRadiusPx = cornerOverride,
-            showOutline = showOutline
+            showOutline = showOutline,
+            showCenterAxis = prefs.showCenterAxis
         )
 
         // 2. 十字水平仪（切纯黑查灰时自动隐去）

@@ -36,7 +36,8 @@ struct ApplyingModeView: View {
                 insetOffsetPx: prefs.insetOffsetPx,
                 cornerRadiusOverridePt: activeCornerRadiusOverride,
                 cutoutVerticalAdjustPt: CGFloat(prefs.cutoutVerticalAdjustPt),
-                showOutline: showOutline
+                showOutline: showOutline,
+                showCenterAxis: prefs.showCenterAxis
             )
 
             // 2. 十字水平仪（仅在显示轮廓态且用户开启时呈现，切纯黑查灰时一并隐去）
@@ -66,6 +67,21 @@ struct ApplyingModeView: View {
                 .allowsHitTesting(false)
             }
 
+            // 3.5 若用户选了语音口令但未授麦克风/语音权限，给出极简温和提示
+            if prefs.triggerMode == .offlineVoice && triggerHub.voiceStatus == .permissionDenied {
+                VStack {
+                    Text("请在系统设置中允许麦克风与语音识别权限以启用口令")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.9))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(Color.red.opacity(0.75), in: Capsule())
+                        .padding(.top, safeAreaTop + 14)
+                    Spacer()
+                }
+                .allowsHitTesting(false)
+            }
+
             // 4. 全屏防误触吞噬层 + 双指静止长按 1 秒退出判定
             TwoFingerHoldExitOverlay(holdDuration: 1.0, onExit: performExit)
         }
@@ -91,10 +107,14 @@ struct ApplyingModeView: View {
     }
 
     private var exitHintText: String {
-        if prefs.triggerMode == .volumeKey {
+        switch prefs.triggerMode {
+        case .volumeKey:
             return "双指静止长按 1 秒退出 · 或连按 3 次音量键"
+        case .offlineVoice:
+            return "双指静止长按 1 秒退出 · 或说「退出」"
+        case .deskTap, .none:
+            return "双指静止长按 1 秒退出"
         }
-        return "双指静止长按 1 秒退出"
     }
 
     private func startApplyingSession() {

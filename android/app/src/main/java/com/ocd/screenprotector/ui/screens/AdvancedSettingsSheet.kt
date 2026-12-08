@@ -66,13 +66,22 @@ fun AdvancedSettingsSheet(
                 color = Color.White
             )
 
-            // 1. 亮度与强力防误触
-            SectionCard(title = "防误触与显示") {
+            // 1. 辅助线、亮度与强力防误触
+            SectionCard(title = "辅助线与防误触") {
                 SettingToggleRow(
                     title = "贴膜时自动拉高亮度",
                     subtitle = "防窥膜下更清晰，退出或切后台自动还原",
                     checked = prefs.autoMaxBrightness,
                     onCheckedChange = { prefs.updateAutoMaxBrightness(it) }
+                )
+
+                HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
+
+                SettingToggleRow(
+                    title = "中心对齐十字虚线",
+                    subtitle = "适合无黑边全透明膜、水凝软膜居中对齐",
+                    checked = prefs.showCenterAxis,
+                    onCheckedChange = { prefs.updateShowCenterAxis(it) }
                 )
 
                 HorizontalDivider(color = Color.White.copy(alpha = 0.08f))
@@ -209,7 +218,7 @@ fun AdvancedSettingsSheet(
             }
 
             Text(
-                text = "${geometry.deviceModel} · ${geometry.widthPx}×${geometry.heightPx} px · ${geometry.ppi.toInt()} PPI · v1.0.0",
+                text = "${geometry.deviceModel} · ${geometry.widthPx}×${geometry.heightPx} px · ${geometry.ppi.toInt()} PPI · v1.1.0",
                 color = Color.White.copy(alpha = 0.42f),
                 fontSize = 11.sp,
                 fontFamily = FontFamily.Monospace

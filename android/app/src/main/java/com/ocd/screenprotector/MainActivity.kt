@@ -30,6 +30,7 @@ import com.ocd.screenprotector.ui.screens.ApplyingModeScreen
 import com.ocd.screenprotector.ui.screens.HomePreviewScreen
 import com.ocd.screenprotector.ui.screens.InspectModeScreen
 import com.ocd.screenprotector.ui.screens.InspectTab
+import com.ocd.screenprotector.ui.screens.ScreenTestColor
 
 private enum class AppScreen {
     HOME,
@@ -42,6 +43,7 @@ class MainActivity : ComponentActivity() {
     private var currentScreen by mutableStateOf(AppScreen.HOME)
     private var showOutlineInApplying by mutableStateOf(true)
     private var inspectTab by mutableStateOf(InspectTab.RULER)
+    private var inspectTestColor by mutableStateOf(ScreenTestColor.BLACK)
     private var geometry by mutableStateOf<ScreenGeometry?>(null)
 
     private val recentVolumePressTimestamps = mutableListOf<Long>()
@@ -68,7 +70,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val activeGeometry = geometry ?: ScreenGeometry.capture(this, null)
 
-            LaunchedEffect(currentScreen, inspectTab, prefs.autoMaxBrightness) {
+            LaunchedEffect(currentScreen, inspectTab, inspectTestColor, prefs.autoMaxBrightness) {
                 applyWindowSessionState()
             }
 
@@ -101,7 +103,9 @@ class MainActivity : ComponentActivity() {
                             prefs = prefs,
                             geometry = activeGeometry,
                             selectedTab = inspectTab,
+                            selectedTestColor = inspectTestColor,
                             onSelectTab = { inspectTab = it },
+                            onSelectTestColor = { inspectTestColor = it },
                             onClose = {
                                 currentScreen = AppScreen.HOME
                             }
@@ -234,6 +238,9 @@ class MainActivity : ComponentActivity() {
                 window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 val target = when {
                     inspectTab == InspectTab.PURE_WHITE -> 1.0f
+                    inspectTab == InspectTab.SCREEN_TEST && inspectTestColor == ScreenTestColor.BLACK ->
+                        WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+                    inspectTab == InspectTab.SCREEN_TEST -> 0.95f
                     prefs.autoMaxBrightness -> 0.92f
                     else -> WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
                 }

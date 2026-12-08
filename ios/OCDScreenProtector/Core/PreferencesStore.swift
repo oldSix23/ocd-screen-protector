@@ -27,6 +27,7 @@ enum OutlineColorOption: String, CaseIterable, Identifiable {
 enum ActiveTriggerMode: String, CaseIterable, Identifiable {
     case volumeKey
     case deskTap
+    case offlineVoice
     case none
 
     var id: String { rawValue }
@@ -35,6 +36,7 @@ enum ActiveTriggerMode: String, CaseIterable, Identifiable {
         switch self {
         case .volumeKey: return "按任意音量键"
         case .deskTap: return "轻敲桌面两下"
+        case .offlineVoice: return "离线语音口令"
         case .none: return "仅一屏贴膜（不切换）"
         }
     }
@@ -43,6 +45,7 @@ enum ActiveTriggerMode: String, CaseIterable, Identifiable {
         switch self {
         case .volumeKey: return "按任意音量键 显隐线条（纯黑查灰）"
         case .deskTap: return "轻敲桌面两下 显隐线条（纯黑查灰）"
+        case .offlineVoice: return "说「切换 / 黑屏 / 轮廓」显隐线条"
         case .none: return "一屏直接清灰与对位"
         }
     }
@@ -64,6 +67,10 @@ final class PreferencesStore: ObservableObject {
 
     @Published var showLevelOverlay: Bool {
         didSet { defaults.set(showLevelOverlay, forKey: Keys.showLevelOverlay) }
+    }
+
+    @Published var showCenterAxis: Bool {
+        didSet { defaults.set(showCenterAxis, forKey: Keys.showCenterAxis) }
     }
 
     @Published var autoMaxBrightness: Bool {
@@ -107,6 +114,8 @@ final class PreferencesStore: ObservableObject {
         let storedLevel = defaults.bool(forKey: Keys.showLevelOverlay)
         self.showLevelOverlay = capabilities.supportsLevelOverlay ? storedLevel : false
 
+        self.showCenterAxis = defaults.bool(forKey: Keys.showCenterAxis)
+
         if defaults.object(forKey: Keys.autoMaxBrightness) == nil {
             self.autoMaxBrightness = true
         } else {
@@ -143,6 +152,7 @@ final class PreferencesStore: ObservableObject {
         static let outlineColor = "ocd.outlineColor"
         static let lineWidthPx = "ocd.lineWidthPx"
         static let showLevelOverlay = "ocd.showLevelOverlay"
+        static let showCenterAxis = "ocd.showCenterAxis"
         static let autoMaxBrightness = "ocd.autoMaxBrightness"
         static let insetOffsetPx = "ocd.insetOffsetPx"
         static let manualCornerRadiusOverride = "ocd.manualCornerRadiusOverride"

@@ -1,5 +1,6 @@
 package com.ocd.screenprotector.ui.components
 
+import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -16,7 +17,8 @@ import com.ocd.screenprotector.core.ScreenGeometry
 /**
  * 真·物理像素级对位轮廓画布：
  * - 纯黑 OLED 背景
- * - 紧贴屏幕物理边缘的四角精确圆角边框（像素对齐，绝不模糊裁切）
+ * - 紧贴屏幕物理边缘的四角精确圆角边框
+ * - 可选中心对齐十字虚线（无黑边/水凝软膜居中对齐）
  * - Android 12+ 直接描边 `DisplayCutout.getCutoutPath()` 真实挖孔/药丸/水滴路径
  */
 @Composable
@@ -27,6 +29,7 @@ fun OutlineCanvas(
     insetOffsetPx: Int,
     manualCornerRadiusPx: Float?,
     showOutline: Boolean,
+    showCenterAxis: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     Canvas(modifier = modifier.fillMaxSize()) {
@@ -60,7 +63,22 @@ fun OutlineCanvas(
             }
             native.drawPath(borderPath, paint)
 
-            // 2. 顶部挖孔 / 药丸 / 水滴精确轮廓
+            // 2. 可选中心对齐十字虚线
+            if (showCenterAxis) {
+                val dashLen = 6f * geometry.density
+                val axisPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = lineColor.copy(alpha = 0.34f).toArgb()
+                    style = Paint.Style.STROKE
+                    strokeWidth = 1f
+                    pathEffect = DashPathEffect(floatArrayOf(dashLen, dashLen), 0f)
+                }
+                val midX = size.width / 2f
+                val midY = size.height / 2f
+                native.drawLine(midX, 0f, midX, size.height, axisPaint)
+                native.drawLine(0f, midY, size.width, midY, axisPaint)
+            }
+
+            // 3. 顶部挖孔 / 药丸 / 水滴精确轮廓
             val hwCutoutPath = geometry.cutoutPath
             if (hwCutoutPath != null) {
                 native.drawPath(hwCutoutPath, paint)

@@ -22,6 +22,10 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>仅在你主动选择「离线语音口令」时，用于端侧离线识别“切换/黑屏/轮廓/退出”口令，全程不上传音频。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>仅在你主动选择「离线语音口令」时，用于在贴膜过程中免触碰识别简短切换口令。</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

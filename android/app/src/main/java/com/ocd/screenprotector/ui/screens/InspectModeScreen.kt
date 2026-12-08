@@ -10,10 +10,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,8 +36,16 @@ import com.ocd.screenprotector.ui.components.OcclusionRuler
 
 enum class InspectTab(val label: String) {
     RULER("挡屏标尺"),
-    PURE_WHITE("纯白照气泡"),
-    PURE_BLACK("纯黑查灰")
+    PURE_WHITE("照气泡"),
+    SCREEN_TEST("查灰验屏")
+}
+
+enum class ScreenTestColor(val label: String, val color: Color) {
+    BLACK("纯黑查灰", Color(0xFF000000)),
+    RED("红", Color(0xFFFF0000)),
+    GREEN("绿", Color(0xFF00FF00)),
+    BLUE("蓝", Color(0xFF0000FF)),
+    GRAY("灰阶", Color(0xFF808080))
 }
 
 @Composable
@@ -43,7 +53,9 @@ fun InspectModeScreen(
     prefs: PreferencesStore,
     geometry: ScreenGeometry,
     selectedTab: InspectTab,
+    selectedTestColor: ScreenTestColor,
     onSelectTab: (InspectTab) -> Unit,
+    onSelectTestColor: (ScreenTestColor) -> Unit,
     onClose: () -> Unit
 ) {
     BackHandler { onClose() }
@@ -72,10 +84,10 @@ fun InspectModeScreen(
                     .fillMaxSize()
                     .background(Color.White)
             )
-            InspectTab.PURE_BLACK -> Box(
+            InspectTab.SCREEN_TEST -> Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black)
+                    .background(selectedTestColor.color)
             )
         }
 
@@ -88,39 +100,81 @@ fun InspectModeScreen(
                 .navigationBarsPadding()
                 .padding(bottom = 24.dp)
         ) {
-            Row(
-                modifier = Modifier
-                    .background(Color.Black.copy(alpha = 0.80f), CircleShape)
-                    .border(0.8.dp, Color.White.copy(alpha = 0.18f), CircleShape)
-                    .padding(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                for (tab in InspectTab.entries) {
-                    val selected = selectedTab == tab
+                if (selectedTab == InspectTab.SCREEN_TEST) {
+                    Row(
+                        modifier = Modifier
+                            .background(Color.Black.copy(alpha = 0.72f), CircleShape)
+                            .border(0.8.dp, Color.White.copy(alpha = 0.16f), CircleShape)
+                            .padding(5.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        for (item in ScreenTestColor.entries) {
+                            val active = selectedTestColor == item
+                            Row(
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(if (active) Color.White else Color.Black.copy(alpha = 0.72f))
+                                    .clickable { onSelectTestColor(item) }
+                                    .padding(horizontal = 9.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(10.dp)
+                                        .background(item.color, CircleShape)
+                                        .border(0.6.dp, Color.White.copy(alpha = 0.45f), CircleShape)
+                                )
+                                Text(
+                                    text = item.label,
+                                    color = if (active) Color.Black else Color.White.copy(alpha = 0.88f),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Row(
+                    modifier = Modifier
+                        .background(Color.Black.copy(alpha = 0.80f), CircleShape)
+                        .border(0.8.dp, Color.White.copy(alpha = 0.18f), CircleShape)
+                        .padding(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    for (tab in InspectTab.entries) {
+                        val selected = selectedTab == tab
+                        Text(
+                            text = tab.label,
+                            color = if (selected) Color.Black else Color.White.copy(alpha = 0.86f),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .background(if (selected) Color.White else Color.Transparent)
+                                .clickable { onSelectTab(tab) }
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
+                        )
+                    }
+
                     Text(
-                        text = tab.label,
-                        color = if (selected) Color.Black else Color.White.copy(alpha = 0.86f),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        text = "✕",
+                        color = Color.White.copy(alpha = 0.9f),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
                         modifier = Modifier
                             .clip(CircleShape)
-                            .background(if (selected) Color.White else Color.Transparent)
-                            .clickable { onSelectTab(tab) }
+                            .clickable { onClose() }
                             .padding(horizontal = 12.dp, vertical = 8.dp)
                     )
                 }
-
-                Text(
-                    text = "✕",
-                    color = Color.White.copy(alpha = 0.9f),
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .clickable { onClose() }
-                        .padding(horizontal = 12.dp, vertical = 8.dp)
-                )
             }
         }
     }

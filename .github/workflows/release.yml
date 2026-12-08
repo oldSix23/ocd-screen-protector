@@ -1,0 +1,130 @@
+name: Release Multi-Platform
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag name (e.g. v1.1.0)"
+        required: true
+        default: "v1.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Verify AppStore variant compiles cleanly
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project OCDScreenProtector.xcodeproj \
+            -scheme OCDScreenProtector-AppStore \
+            -configuration AppStore \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Archive Sideload IPA (Unsigned)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project OCDScreenProtector.xcodeproj \
+            -scheme OCDScreenProtector-Sideload \
+            -configuration Sideload \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/OCDScreenProtector.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$RUNNER_TEMP/OCDScreenProtector.xcarchive/Products/Applications/OCDScreenProtector.app" "$RUNNER_TEMP/Payload/"
+          mkdir -p "$GITHUB_WORKSPACE/release-assets"
+          cd "$RUNNER_TEMP"
+          zip -r "$GITHUB_WORKSPACE/release-assets/OCDScreenProtector-sideload-unsigned.ipa" Payload
+
+      - name: Upload iOS Release Asset
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-ios
+          path: release-assets/OCDScreenProtector-sideload-unsigned.ipa
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build Android Release APK
+        working-directory: android
+        run: gradle assembleRelease --stacktrace
+
+      - name: Prepare Android Asset
+        run: |
+          mkdir -p release-assets
+          cp android/app/build/outputs/apk/release/app-release.apk release-assets/OCDScreenProtector-android.apk
+
+      - name: Upload Android Release Asset
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-android
+          path: release-assets/OCDScreenProtector-android.apk
+
+  publish-release:
+    needs: [build-ios, build-android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all release assets
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded-assets
+          merge-multiple: true
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          ls -lh downloaded-assets/
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" downloaded-assets/* --clobber
+            gh release edit "$TAG_NAME" --notes-file docs/RELEASE_NOTES.md
+          else
+            gh release create "$TAG_NAME" downloaded-assets/* \
+              --title "强迫症贴膜 $TAG_NAME" \
+              --notes-file docs/RELEASE_NOTES.md
+          fi
