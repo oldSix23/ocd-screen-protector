@@ -102,11 +102,10 @@
     return Math.min(max, Math.max(min, v));
   }
 
-  // Highlight recommended platform download button + tactile loading feedback
+  // Highlight active platform download button + tactile loading feedback
   const dlAndroid = document.getElementById('dl-android');
   const dlIOS = document.getElementById('dl-ios');
-  const dlStatusToast = document.getElementById('dl-status-toast');
-  const dlStatusText = document.getElementById('dl-status-text');
+  const dlButtons = [dlAndroid, dlIOS];
 
   if (isIOS) {
     dlIOS.classList.add('recommended');
@@ -115,44 +114,43 @@
     dlAndroid.classList.add('recommended');
   }
 
-  let dlToastTimer = null;
-  [dlAndroid, dlIOS].forEach((btn) => {
+  const dlStateMap = new Map();
+  dlButtons.forEach((btn) => {
     const titleEl = btn.querySelector('.dl-title');
     const spinnerEl = btn.querySelector('.dl-spinner');
-    const originalTitle = titleEl ? titleEl.textContent : '';
-    let resetTimer = null;
+    dlStateMap.set(btn, {
+      titleEl,
+      spinnerEl,
+      originalTitle: titleEl ? titleEl.textContent : '',
+      resetTimer: null
+    });
+  });
 
+  dlButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       if (navigator.vibrate) navigator.vibrate(15);
-      clearTimeout(resetTimer);
-      clearTimeout(dlToastTimer);
 
-      // 移除另一个按钮的选中加载态，高亮当前点击项
-      [dlAndroid, dlIOS].forEach((other) => {
+      // 切换绿底高亮至当前点选按钮，未选中按钮恢复深色底与原始文案
+      dlButtons.forEach((other) => {
+        const info = dlStateMap.get(other);
+        clearTimeout(info.resetTimer);
         if (other !== btn) {
-          other.classList.remove('is-downloading');
-          const sp = other.querySelector('.dl-spinner');
-          if (sp) sp.classList.add('hidden');
+          other.classList.remove('recommended', 'is-downloading');
+          if (info.spinnerEl) info.spinnerEl.classList.add('hidden');
+          if (info.titleEl) info.titleEl.textContent = info.originalTitle;
         }
       });
 
-      btn.classList.add('is-downloading');
-      if (spinnerEl) spinnerEl.classList.remove('hidden');
-      if (titleEl) titleEl.textContent = '正在请求下载…';
+      const cur = dlStateMap.get(btn);
+      btn.classList.add('recommended', 'is-downloading');
+      if (cur.spinnerEl) cur.spinnerEl.classList.remove('hidden');
+      if (cur.titleEl) cur.titleEl.textContent = '正在请求下载…';
 
-      const name = btn.dataset.platform || '安装包';
-      dlStatusText.textContent = `已开始请求 ${name}（GitHub 下载重定向需 2~5 秒，请留意浏览器下载栏）`;
-      dlStatusToast.classList.remove('hidden');
-
-      resetTimer = setTimeout(() => {
+      cur.resetTimer = setTimeout(() => {
         btn.classList.remove('is-downloading');
-        if (spinnerEl) spinnerEl.classList.add('hidden');
-        if (titleEl) titleEl.textContent = originalTitle;
+        if (cur.spinnerEl) cur.spinnerEl.classList.add('hidden');
+        if (cur.titleEl) cur.titleEl.textContent = cur.originalTitle;
       }, 4500);
-
-      dlToastTimer = setTimeout(() => {
-        dlStatusText.textContent = `若仍未弹出下载，请检查网络或点击下方「查看全部 Releases」手动下载`;
-      }, 6500);
     });
   });
 

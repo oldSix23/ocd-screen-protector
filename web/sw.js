@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ocd-screen-protector-web-v1.4.2';
+const CACHE_NAME = 'ocd-screen-protector-web-v1.4.3';
 const ASSETS = [
   './',
   './index.html',
