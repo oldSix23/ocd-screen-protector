@@ -102,15 +102,59 @@
     return Math.min(max, Math.max(min, v));
   }
 
-  // Highlight recommended platform download button
+  // Highlight recommended platform download button + tactile loading feedback
   const dlAndroid = document.getElementById('dl-android');
   const dlIOS = document.getElementById('dl-ios');
+  const dlStatusToast = document.getElementById('dl-status-toast');
+  const dlStatusText = document.getElementById('dl-status-text');
+
   if (isIOS) {
     dlIOS.classList.add('recommended');
     dlIOS.parentElement.prepend(dlIOS);
   } else {
     dlAndroid.classList.add('recommended');
   }
+
+  let dlToastTimer = null;
+  [dlAndroid, dlIOS].forEach((btn) => {
+    const titleEl = btn.querySelector('.dl-title');
+    const spinnerEl = btn.querySelector('.dl-spinner');
+    const originalTitle = titleEl ? titleEl.textContent : '';
+    let resetTimer = null;
+
+    btn.addEventListener('click', () => {
+      if (navigator.vibrate) navigator.vibrate(15);
+      clearTimeout(resetTimer);
+      clearTimeout(dlToastTimer);
+
+      // 移除另一个按钮的选中加载态，高亮当前点击项
+      [dlAndroid, dlIOS].forEach((other) => {
+        if (other !== btn) {
+          other.classList.remove('is-downloading');
+          const sp = other.querySelector('.dl-spinner');
+          if (sp) sp.classList.add('hidden');
+        }
+      });
+
+      btn.classList.add('is-downloading');
+      if (spinnerEl) spinnerEl.classList.remove('hidden');
+      if (titleEl) titleEl.textContent = '正在请求下载…';
+
+      const name = btn.dataset.platform || '安装包';
+      dlStatusText.textContent = `已开始请求 ${name}（GitHub 下载重定向需 2~5 秒，请留意浏览器下载栏）`;
+      dlStatusToast.classList.remove('hidden');
+
+      resetTimer = setTimeout(() => {
+        btn.classList.remove('is-downloading');
+        if (spinnerEl) spinnerEl.classList.add('hidden');
+        if (titleEl) titleEl.textContent = originalTitle;
+      }, 4500);
+
+      dlToastTimer = setTimeout(() => {
+        dlStatusText.textContent = `若仍未弹出下载，请检查网络或点击下方「查看全部 Releases」手动下载`;
+      }, 6500);
+    });
+  });
 
   // ==================== SHARED CANVAS DRAWING ====================
   function strokeRoundedRect(c, x, y, w, h, r) {

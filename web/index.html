@@ -40,14 +40,25 @@
         </p>
 
         <div class="download-grid" id="download-grid">
-          <a id="dl-android" class="dl-btn" href="https://github.com/oldSix23/ocd-screen-protector/releases/latest/download/OCDScreenProtector-android.apk">
-            <span class="dl-title">下载 Android 版（.apk）</span>
+          <a id="dl-android" class="dl-btn" data-platform="Android 安装包 (.apk)" href="https://github.com/oldSix23/ocd-screen-protector/releases/latest/download/OCDScreenProtector-android.apk">
+            <div class="dl-head">
+              <span class="dl-title">下载 Android 版（.apk）</span>
+              <span class="dl-spinner hidden" aria-hidden="true"></span>
+            </div>
             <span class="dl-meta">932 KB · 直接安装 · 无弹窗拦截音量键 · 原生 R 角与挖孔</span>
           </a>
-          <a id="dl-ios" class="dl-btn" href="https://github.com/oldSix23/ocd-screen-protector/releases/latest/download/OCDScreenProtector-sideload-unsigned.ipa">
-            <span class="dl-title">下载 iOS 侧载版（.ipa）</span>
+          <a id="dl-ios" class="dl-btn" data-platform="iOS 侧载包 (.ipa)" href="https://github.com/oldSix23/ocd-screen-protector/releases/latest/download/OCDScreenProtector-sideload-unsigned.ipa">
+            <div class="dl-head">
+              <span class="dl-title">下载 iOS 侧载版（.ipa）</span>
+              <span class="dl-spinner hidden" aria-hidden="true"></span>
+            </div>
             <span class="dl-meta">215 KB · 巨魔 / Sideloadly / AltStore · 含离线语音与操作按钮</span>
           </a>
+        </div>
+
+        <div id="dl-status-toast" class="dl-status-toast hidden" role="status" aria-live="polite">
+          <span class="dl-toast-dot"></span>
+          <span id="dl-status-text">正在连接 GitHub Releases 请求下载…</span>
         </div>
 
         <p class="install-note">
