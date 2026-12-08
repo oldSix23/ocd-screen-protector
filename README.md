@@ -32,15 +32,18 @@
    - **挡屏标尺**：自动按本机真实 PPI 画出四周 `1 / 2 / 4 / 6 / 8 px` 彩色参考线并换算毫米（`mm`），最外圈 `1px` 绿线完整可见 = **零挡屏**；
    - **纯白照气泡**：一键最高亮度纯白屏，微小气泡、白边、彩虹纹无所遁形。
 
-### 如何下载并安装（当前已支持 iOS 16.0+ 侧载）
+### 如何下载并安装（iOS 侧载 + Android 直装）
 
-> **无 Mac 也能装**：本仓库通过 GitHub Actions 云端自动构建未签名 `.ipa`（仅 ~180 KB）。
+> **无 Mac / 无 Android Studio 也能装**：本仓库通过 GitHub Actions 云端自动构建 **iOS 未签名 `.ipa`（~180 KB）** 与 **Android 可安装 `.apk`（~932 KB）**。
 
-1. 点击上方 **[Actions](../../actions/workflows/ios-sideload-ipa.yml)** 页面，点进最新一次绿色通过的 `Build iOS Unsigned IPA`；
-2. 在页面底部 **Artifacts** 下载 `OCDScreenProtector-sideload-ipa`，解压得到 `OCDScreenProtector-sideload-unsigned.ipa`；
-3. 安装到 iPhone：
-   - **TrollStore（iOS 16.0–16.6.1 / 17.0 巨魔用户）**：直接导入 `.ipa` 永久免签安装；
-   - **Sideloadly / AltStore / SideStore（iOS 16–27 任意机型，含 iPhone 16 Pro）**：使用免费 Apple ID 签名侧载安装，并在「设置 → 通用 → VPN 与设备管理」信任证书即可使用。
+- **Android（Android 8.0+，推荐 Android 12+ 享原生 R 角与挖孔路径）**：
+  1. 进入 **[Build Android APK](../../actions/workflows/android-apk.yml)** 最新一次绿色构建；
+  2. 在底部 **Artifacts** 下载 `OCDScreenProtector-android-apk`，解压得到 `OCDScreenProtector-android.apk` 直接安装即可。
+- **iOS（iOS 16.0+ 侧载，兼容巨魔与 iPhone 16 Pro / iOS 27）**：
+  1. 进入 **[Build iOS Unsigned IPA](../../actions/workflows/ios-sideload-ipa.yml)** 最新一次绿色构建；
+  2. 下载 `OCDScreenProtector-sideload-ipa` 解压得到 `OCDScreenProtector-sideload-unsigned.ipa`；
+  3. **TrollStore（巨魔用户）**直接导入永久免签；**Sideloadly / AltStore / SideStore** 用免费 Apple ID 签名装机后信任证书即可。
+- **HarmonyOS NEXT（纯血鸿蒙 5.0+）**：使用华为 **DevEco Studio 5.0+** 打开仓库内 `ohos/` 目录签名编译 `.hap` 即可真机运行。
 
 ---
 
@@ -52,15 +55,15 @@
 
 | 平台目录 | 技术栈 | 当前状态 | 包体参考 | 核心原生优势 |
 | :--- | :--- | :--- | :--- | :--- |
-| `ios/` | SwiftUI + UIKit + XcodeGen | **M1 已完成** | **~180 KB** | 连续曲率 Squircle R 角、侧载直读 `_displayCornerRadius` 与无感锚点音量键 |
-| `android/` | Kotlin + Jetpack Compose | **M2 规划中** | ~1.5 MB | Android 12+ 原生 `RoundedCorner` + `DisplayCutout.getCutoutPath()`、真正无弹窗音量键拦截 |
-| `ohos/` | ArkTS + ArkUI | **M3 规划中** | ~1 MB | 原生 `@ohos.display.getCutoutInfo()` 与 Sensor Kit |
+| `ios/` | SwiftUI + UIKit + XcodeGen | **M1 已完成（云端出 `.ipa`）** | **~180 KB** | 连续曲率 Squircle R 角、侧载直读 `_displayCornerRadius` 与无感锚点音量键 |
+| `android/` | Kotlin + Jetpack Compose | **M2 已完成（云端出 `.apk`）** | **~932 KB** | Android 12+ 原生 `RoundedCorner` + `DisplayCutout.getCutoutPath()`、真正无弹窗音量键拦截 |
+| `ohos/` | ArkTS + ArkUI | **M3 源码已完成** | ~1 MB | 原生 `@ohos.display.getCutoutInfo()` 与 `@kit.SensorServiceKit` |
 
 ### 2. 分发渠道与能力自动裁剪矩阵
 
 遵循 **能力驱动裁剪（Capability-Driven UI）** 原则：当前设备或渠道不支持的选项在界面中彻底隐藏，绝不展示无效开关。
 
-| 能力 | iOS 侧载版（`Sideload`） | iOS 上架版（`AppStore`） | Android（规划） | HarmonyOS NEXT（规划） |
+| 能力 | iOS 侧载版（`Sideload`） | iOS 上架版（`AppStore`） | Android（已完成） | HarmonyOS NEXT（已完成） |
 | :--- | :--- | :--- | :--- | :--- |
 | **R 角曲率来源** | 直读硬件 `_displayCornerRadius` + 机型表兜底 | 机型精确圆角表（零私有 API） | `Display.getRoundedCorner()` | 系统圆角 / 通用兜底 |
 | **免触控显隐线条** | **按任意音量键**（默认）/ 轻敲桌面两下 | **轻敲桌面两下**（零权限）+ 规划离线语音 & Action Button | **按任意音量键**（原生拦截不弹条） | **按任意音量键** |
