@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="强迫症贴膜" />
+  <meta name="description" content="免费在线贴膜与开箱验屏工具：AA区物理像素对位轮廓、防误触、十字水平仪、挡屏标尺、照气泡与RGB坏点检测。" />
+  <title>强迫症贴膜 · 免费在线版</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 全屏物理像素画布（首页实时预览 / 贴膜锁屏 / 挡屏标尺共用） -->
+  <canvas id="screen-canvas" aria-hidden="true"></canvas>
+
+  <!-- 居中高精度十字水平仪浮层 -->
+  <div id="level-overlay" class="level-overlay hidden" aria-hidden="true">
+    <div class="level-ring">
+      <div class="level-cross-h"></div>
+      <div class="level-cross-v"></div>
+      <div class="level-target"></div>
+      <div id="level-bubble" class="level-bubble"></div>
+    </div>
+    <div id="level-readout" class="level-readout">0.0°</div>
+  </div>
+
+  <!-- 1. 首页：所见即所得实时预览 + 中央极简配置卡 -->
+  <main id="home-screen" class="center-layer">
+    <section class="glass-card" aria-label="贴膜参数设置">
+      <header class="card-header">
+        <h1>强迫症贴膜</h1>
+        <p class="subtitle">AA 区物理像素对位 · 屏内防误触 · 免费网页版</p>
+      </header>
+
+      <div id="ios-pwa-tip" class="pwa-tip hidden">
+        <span>提示：iOS 点浏览器底部「分享 → 添加到主屏幕」可去掉地址栏实现真全屏</span>
+      </div>
+
+      <div class="controls-group">
+        <div class="control-row">
+          <span class="control-label">线条颜色</span>
+          <div class="pill-group" id="color-pills">
+            <button type="button" class="pill active" data-color="white"><i class="dot dot-white"></i>纯白</button>
+            <button type="button" class="pill" data-color="green"><i class="dot dot-green"></i>荧光绿</button>
+            <button type="button" class="pill" data-color="red"><i class="dot dot-red"></i>红</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <span class="control-label">线条粗细</span>
+          <div class="pill-group" id="width-pills">
+            <button type="button" class="pill mono" data-width="1">1px</button>
+            <button type="button" class="pill mono active" data-width="2">2px</button>
+            <button type="button" class="pill mono" data-width="3">3px</button>
+          </div>
+        </div>
+
+        <div class="control-row" id="level-row">
+          <div class="label-stack">
+            <span class="control-label">十字水平仪</span>
+            <span class="control-sub">辅助手机放平，贴 UV 胶膜更稳</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-level" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cta-block">
+        <button type="button" id="btn-start-applying" class="primary-btn">进入贴膜模式</button>
+        <p id="home-trigger-hint" class="micro-hint">建议手动调高屏幕亮度 · 双指静止长按 1 秒退出</p>
+      </div>
+
+      <hr class="divider" />
+
+      <footer class="card-footer">
+        <button type="button" id="btn-open-inspect" class="text-btn strong">贴后验收 / 验屏</button>
+        <button type="button" id="btn-open-advanced" class="text-btn">更多设置</button>
+      </footer>
+
+      <div class="native-banner">
+        <span>想要硬件级 R 角、无弹窗音量键、离线语音？</span>
+        <a href="https://github.com/oldSix23/ocd-screen-protector/releases/latest" target="_blank" rel="noopener">下载原生版 (&lt;1MB)</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. 贴膜锁屏态：全屏吞触摸 + 2.2 秒极简提示 + 双指长按退出环 -->
+  <div id="applying-guard" class="applying-guard hidden">
+    <div id="entry-toast" class="entry-toast hidden">
+      <div id="toast-line-1" class="toast-title">一屏直接清灰与对位</div>
+      <div id="toast-line-2" class="toast-sub">双指静止长按屏幕 1 秒退出</div>
+    </div>
+
+    <div id="exit-ring-box" class="exit-ring-box hidden">
+      <svg class="exit-ring-svg" viewBox="0 0 68 68">
+        <circle class="ring-bg" cx="34" cy="34" r="30"></circle>
+        <circle id="exit-ring-progress" class="ring-fg" cx="34" cy="34" r="30"></circle>
+      </svg>
+      <div class="exit-ring-text">继续按住退出贴膜模式</div>
+    </div>
+  </div>
+
+  <!-- 3. 贴后验收 & 开箱验屏页（非锁屏） -->
+  <div id="inspect-layer" class="inspect-layer hidden">
+    <div id="inspect-legend" class="inspect-legend hidden">
+      <h2>贴后挡屏验收标尺</h2>
+      <p id="inspect-res-info" class="mono muted"></p>
+      <div id="ruler-legend-list" class="ruler-legend-list"></div>
+      <p class="inspect-tip">观察四边最外圈 1px 绿线是否完整可见；轻点空白处可隐藏底部胶囊方便截图。</p>
+    </div>
+
+    <div id="inspect-controls" class="inspect-controls">
+      <div id="rgb-subbar" class="rgb-subbar hidden">
+        <button type="button" class="rgb-pill active" data-rgb="#000000"><i class="dot" style="background:#000"></i>纯黑查灰</button>
+        <button type="button" class="rgb-pill" data-rgb="#FF0000"><i class="dot" style="background:#F00"></i>红</button>
+        <button type="button" class="rgb-pill" data-rgb="#00FF00"><i class="dot" style="background:#0F0"></i>绿</button>
+        <button type="button" class="rgb-pill" data-rgb="#0000FF"><i class="dot" style="background:#00F"></i>蓝</button>
+        <button type="button" class="rgb-pill" data-rgb="#808080"><i class="dot" style="background:#888"></i>灰阶</button>
+      </div>
+
+      <div class="inspect-capsule">
+        <button type="button" class="cap-btn active" data-tab="ruler">挡屏标尺</button>
+        <button type="button" class="cap-btn" data-tab="white">照气泡</button>
+        <button type="button" class="cap-btn" data-tab="screenTest">查灰验屏</button>
+        <span class="cap-sep"></span>
+        <button type="button" id="btn-close-inspect" class="cap-close" aria-label="返回首页">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 折叠式「更多设置」抽屉 -->
+  <div id="advanced-backdrop" class="sheet-backdrop hidden">
+    <section class="sheet" role="dialog" aria-modal="true" aria-label="更多设置">
+      <header class="sheet-header">
+        <h2>更多设置</h2>
+        <button type="button" id="btn-close-advanced" class="text-btn strong">完成</button>
+      </header>
+
+      <div class="sheet-body">
+        <div class="sheet-section">
+          <div class="section-title">辅助线与免触控</div>
+          <div class="sheet-card">
+            <div class="sheet-row">
+              <div class="label-stack">
+                <span class="control-label">中心对齐十字虚线</span>
+                <span class="control-sub">适合无黑边全透明膜、水凝软膜居中对齐</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-center-axis" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="sheet-row" id="desktap-row">
+              <div class="label-stack">
+                <span class="control-label">轻敲桌面两下显隐线条</span>
+                <span class="control-sub">贴膜态敲桌面两下秒切 100% 纯黑查灰</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-desktap" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <div class="section-title">屏幕轮廓微调（浏览器无法直读硬件 R 角时微调）</div>
+          <div class="sheet-card">
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>圆角曲率半径</span>
+                <span id="val-radius" class="mono accent">44 CSS px</span>
+              </div>
+              <input type="range" id="range-radius" min="0" max="72" step="1" value="44" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>顶部孔位描边</span>
+                <select id="select-cutout" class="select-input">
+                  <option value="none">不显示</option>
+                  <option value="island">药丸 / 灵动岛</option>
+                  <option value="hole">居中单挖孔</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="slider-row" id="cutout-y-row">
+              <div class="slider-head">
+                <span>孔位纵向位置</span>
+                <span id="val-cutout-y" class="mono accent">12 CSS px</span>
+              </div>
+              <input type="range" id="range-cutout-y" min="4" max="32" step="1" value="12" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>轮廓微内缩（微曲屏折射补偿）</span>
+                <span id="val-inset" class="mono accent">0 px</span>
+              </div>
+              <input type="range" id="range-inset" min="0" max="6" step="1" value="0" />
+            </div>
+
+            <button type="button" id="btn-reset-calibration" class="danger-btn">恢复默认校准</button>
+          </div>
+        </div>
+
+        <p id="device-meta" class="device-meta mono"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

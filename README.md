@@ -36,15 +36,16 @@
    - **照气泡**：100% 最高亮度纯白屏，微小气泡、白边、彩虹纹一眼看穿；
    - **查灰验屏**：支持 **纯黑查灰 + 红 / 绿 / 蓝 / 灰阶** 坏点、偏色与抹布屏检测，新机开箱也能直接用。
 
-### 下载与安装（直接去 Releases 下载安装包）
+### 立即使用（免费网页版即开即用 · 原生安装包去 Releases 下载）
 
-👉 **[点击前往 Releases 页面下载最新版本安装包](../../releases/latest)**
-
-- **Android（Android 8.0+，推荐 Android 12+）**：下载 `OCDScreenProtector-android.apk`（仅 **~930 KB**）直接点击安装即可；
-- **iOS（iOS 16.0+ 侧载）**：下载 `OCDScreenProtector-sideload-unsigned.ipa`（仅 **~185 KB**）：
-  - **TrollStore（巨魔用户）**：直接导入 `.ipa` 永久免签安装；
-  - **Sideloadly / AltStore / SideStore（所有 iOS 16+ 机型）**：用免费 Apple ID 签名侧载安装，在「设置 → 通用 → VPN 与设备管理」信任证书即可使用；
-- **HarmonyOS NEXT（纯血鸿蒙 5.0+）**：源码已内置在 `ohos/` 目录，使用华为 DevEco Studio 5.0+ 签名编译 `.hap` 即可真机运行。
+- 🌐 **免费在线网页版（PWA，无需安装，零门槛）**：  
+  👉 **https://oldsix23.github.io/ocd-screen-protector/**  
+  打开即用，支持物理像素轮廓、防误触、水平仪、中心对齐线、挡屏标尺、照气泡与 RGB 坏点验屏；iOS 点底部「分享 → 添加到主屏幕」即可去掉地址栏实现真全屏并支持离线使用。
+- 📦 **原生安装包（追求硬件级真实 R 角、无弹窗音量键、自动提亮、离线语音与操作按钮）**：  
+  👉 **[点击前往 Releases 页面直接下载最新版本](../../releases/latest)**
+  - **Android（Android 8.0+，推荐 Android 12+）**：下载 `OCDScreenProtector-android.apk`（仅 **~930 KB**）直接点击安装；
+  - **iOS（iOS 16.0+ 侧载）**：下载 `OCDScreenProtector-sideload-unsigned.ipa`（仅 **~215 KB**），使用 **TrollStore（巨魔）** 永久免签，或用 **Sideloadly / AltStore / SideStore** 签名侧载后在系统设置信任证书即可；
+  - **HarmonyOS NEXT（纯血鸿蒙 5.0+）**：源码内置在 `ohos/` 目录，使用华为 DevEco Studio 5.0+ 签名编译 `.hap` 即可真机运行。
 
 ---
 
@@ -56,8 +57,9 @@
 
 | 平台目录 | 技术栈 | 当前状态 | 安装包体积 | 核心原生能力 |
 | :--- | :--- | :--- | :--- | :--- |
-| `ios/` | SwiftUI + UIKit + AppIntents + Speech | **已完成（Releases 提供 `.ipa`）** | **~185 KB** | 连续曲率 Squircle R 角、无感锚点音量键、端侧离线语音口令、Action Button 快捷指令 |
-| `android/` | Kotlin + Jetpack Compose + R8 | **已完成（Releases 提供 `.apk`）** | **~930 KB** | Android 12+ 原生 `RoundedCorner` + `DisplayCutout.getCutoutPath()`、真正无弹窗音量键拦截 |
+| `web/` | 纯静态 HTML/CSS/JS + PWA | **已上线（GitHub Pages）** | **~25 KB** | 零门槛即开即用、支持离线缓存、Canvas 物理像素描边、防误触与全套验屏 |
+| `ios/` | SwiftUI + UIKit + AppIntents + Speech | **已完成（Releases 提供 `.ipa`）** | **~215 KB** | 连续曲率 Squircle R 角、无感锚点音量键、端侧离线语音口令、Action Button 快捷指令 |
+| `android/` | Kotlin + Jetpack Compose + R8 | **已完成（Releases 提供 `.apk`）** | **~932 KB** | Android 12+ 原生 `RoundedCorner` + `DisplayCutout.getCutoutPath()`、真正无弹窗音量键拦截 |
 | `ohos/` | ArkTS + ArkUI（Stage 模型） | **源码已完成** | ~1 MB | 原生 `@ohos.display.getCutoutInfo()` 与 `@kit.SensorServiceKit` |
 
 ### 2. 分发渠道与能力自动裁剪矩阵
