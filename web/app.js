@@ -102,6 +102,38 @@
     return Math.min(max, Math.max(min, v));
   }
 
+  // 禁用浏览器自动滚动记忆，避免重新打开或刷新主页时停在页面中下部
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  const isReload = navEntry && navEntry.type === 'reload';
+  if (!window.location.hash || isReload) {
+    if (isReload && (window.location.hash === '#generator' || window.location.hash === '#why')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  }
+
+  // 页内跳转改为平滑滚动且不污染地址栏 hash，避免下次打开直接落到中下部
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href').slice(1);
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (!targetEl) return;
+      e.preventDefault();
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const brandEl = document.querySelector('.brand');
+  if (brandEl) {
+    brandEl.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   // Highlight active platform download button + tactile loading feedback
   const dlAndroid = document.getElementById('dl-android');
   const dlIOS = document.getElementById('dl-ios');

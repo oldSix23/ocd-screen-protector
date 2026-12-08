@@ -55,6 +55,7 @@ body.pwa-locked {
   display: flex;
   align-items: center;
   gap: 10px;
+  cursor: pointer;
 }
 
 .brand-icon {
@@ -270,6 +271,7 @@ body.pwa-locked {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  scroll-margin-top: 72px;
 }
 
 .svg-frame {
@@ -329,6 +331,7 @@ body.pwa-locked {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  scroll-margin-top: 72px;
 }
 
 .section-head {
