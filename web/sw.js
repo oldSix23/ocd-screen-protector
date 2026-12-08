@@ -1,11 +1,14 @@
-const CACHE_NAME = 'ocd-screen-protector-web-v1.3.0';
+const CACHE_NAME = 'ocd-screen-protector-web-v1.4.0';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './presets.json',
   './manifest.webmanifest',
-  './icon-512.png'
+  './icon-512.png',
+  './assets/hero-overview.svg',
+  './assets/screens-showcase.svg'
 ];
 
 self.addEventListener('install', (event) => {

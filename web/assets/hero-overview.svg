@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0E14"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221318"/>
+      <stop offset="100%" stop-color="#151015"/>
+    </linearGradient>
+    <linearGradient id="cardGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D211A"/>
+      <stop offset="100%" stop-color="#0B1412"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="440" rx="20" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="480" y="46" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="700">强迫症贴膜 · 全场景贴膜与开箱验屏工具</text>
+  <text x="480" y="72" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">黑边膜防挡屏 · 无黑边/水凝膜防贴歪 · UV 胶膜防流偏 · 开箱查坏点气泡 · 三端纯原生不到 1 MB</text>
+
+  <!-- Left Card: Pain Points -->
+  <rect x="36" y="96" width="402" height="308" rx="16" fill="url(#cardRed)" stroke="#F87171" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="60" y="116" width="114" height="26" rx="13" fill="#F87171" fill-opacity="0.16"/>
+  <text x="117" y="134" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">自己贴膜的常见痛点</text>
+
+  <text x="60" y="174" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">1. 湿巾一擦屏幕乱跳，清完灰一碰又脏</text>
+  <text x="76" y="194" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">相册看对位图极易误触退出；切纯黑查灰又要摸玻璃</text>
+
+  <text x="60" y="226" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">2. 满网找机型图，黑边膜贴完依然吃屏</text>
+  <text x="76" y="246" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">静态图压缩糊边、R 角与挖孔不准，不知道挡了多少像素</text>
+
+  <text x="60" y="278" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">3. 无黑边膜 / 水凝膜容易贴斜顶壳</text>
+  <text x="76" y="298" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">透明膜缺少居中参照，稍斜一点一边露缝一边顶手机壳</text>
+
+  <text x="60" y="330" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">4. UV 胶膜桌面不平流偏 &amp; 新机验屏麻烦</text>
+  <text x="76" y="350" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">桌面微斜胶水流进听筒；验坏点、照气泡、测黑边要装好几个 App</text>
+
+  <text x="60" y="384" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">结果：贴歪返工、一边吃屏一边漏光、膜里进灰气泡</text>
+
+  <!-- Arrow -->
+  <path d="M 454 250 L 502 250" stroke="#22FF88" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 492 240 L 506 250 L 492 260" fill="none" stroke="#22FF88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Card: Solution -->
+  <rect x="520" y="96" width="404" height="308" rx="16" fill="url(#cardGreen)" stroke="#22FF88" stroke-opacity="0.45" stroke-width="1.2"/>
+  <rect x="544" y="116" width="124" height="26" rx="13" fill="#22FF88" fill-opacity="0.16"/>
+  <text x="606" y="134" text-anchor="middle" fill="#22FF88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">强迫症贴膜一站解决</text>
+
+  <text x="544" y="174" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">✓ 屏内防误触锁死 + 免触碰秒切纯黑</text>
+  <text x="560" y="194" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">随便擦不乱跳；按音量键 / 离线语音 / 敲桌面 / 操作按钮显隐线条</text>
+
+  <text x="544" y="226" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">✓ 动态读取全机型真实 R 角与挖孔轮廓</text>
+  <text x="560" y="246" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">真物理像素实时描边，紧贴 AA 区边缘，支持黑边膜零挡屏校准</text>
+
+  <text x="544" y="278" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">✓ 可选中心十字虚线 + 高精度水平仪</text>
+  <text x="560" y="298" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">无黑边/水凝膜中轴对正不贴斜；UV 膜放平 0.0° 绿锁防溢胶</text>
+
+  <text x="544" y="330" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">✓ 开箱验屏 + 贴后定量验收三合一</text>
+  <text x="560" y="350" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">1/2/4/6/8px 挡屏尺（实时换算 mm）+ 纯白照气泡 + 黑/RGB/灰验坏点</text>
+
+  <text x="544" y="384" fill="#22FF88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">开箱即用零配置 · 当前设备不支持的功能自动隐藏不干扰</text>
+</svg>

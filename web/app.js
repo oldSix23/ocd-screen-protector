@@ -17,14 +17,11 @@
   const ua = navigator.userAgent || '';
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
   const isAndroid = /Android/i.test(ua);
-  const isStandalone = window.navigator.standalone === true ||
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.matchMedia('(display-mode: fullscreen)').matches;
   const isMobileTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   const supportsOrientation = 'DeviceOrientationEvent' in window && isMobileTouch;
   const supportsMotion = 'DeviceMotionEvent' in window && isMobileTouch;
 
-  // Estimate full physical device metrics (using window.screen, unaffected by browser address bars!)
+  // 第一层：基于 screen 逻辑分辨率 + DPR 的精细自动估算
   function detectScreenProfile() {
     const dpr = window.devicePixelRatio || 1;
     const minCss = Math.min(window.screen.width, window.screen.height);
@@ -32,23 +29,46 @@
     const physW = Math.round(minCss * dpr);
     const physH = Math.round(maxCss * dpr);
 
-    let radiusCss = isMobileTouch ? 40 : 18;
+    let radiusCss = isMobileTouch ? 38 : 18;
     let cutout = 'none';
     let cutoutYCss = 12;
     let ppi = isMobileTouch ? Math.round(dpr * 150) : Math.round(dpr * 96);
 
     if (isIOS) {
       ppi = dpr >= 3 ? 460 : 326;
-      if (dpr >= 3 && maxCss >= 840) {
-        radiusCss = (minCss >= 400 && maxCss >= 870) ? 62 : 55;
+      if (dpr >= 3 && ((minCss >= 400 && maxCss >= 870) || maxCss >= 950)) {
+        // 极窄边大圆角灵动岛机型（62pt）
+        radiusCss = 62;
         cutout = 'island';
-        cutoutYCss = (minCss >= 400 && maxCss >= 870) ? 14 : 11;
-      } else if (maxCss >= 800) {
+        cutoutYCss = 14;
+      } else if (dpr >= 3 && maxCss >= 850) {
+        // 标准灵动岛机型（55pt）
+        radiusCss = 55;
+        cutout = 'island';
+        cutoutYCss = 11;
+      } else if (minCss >= 428 && maxCss >= 926) {
+        radiusCss = 53;
+        cutout = 'notch';
+        cutoutYCss = 0;
+      } else if (minCss >= 390 && maxCss >= 844) {
         radiusCss = 47;
+        cutout = 'notch';
+        cutoutYCss = 0;
+      } else if (minCss === 375 && maxCss === 812) {
+        radiusCss = 39;
+        cutout = 'notch';
+        cutoutYCss = 0;
+      } else if (minCss === 414 && maxCss === 896) {
+        radiusCss = 41;
+        cutout = 'notch';
+        cutoutYCss = 0;
+      } else {
+        radiusCss = 0;
         cutout = 'none';
+        cutoutYCss = 0;
       }
     } else if (isAndroid && maxCss / Math.max(minCss, 1) > 1.9) {
-      radiusCss = 36;
+      radiusCss = 38;
       cutout = 'hole';
       cutoutYCss = 10;
     }
@@ -57,13 +77,16 @@
   }
 
   const profile = detectScreenProfile();
+  const presetMap = new Map();
 
   const state = {
-    view: 'landing', // 始终以官网 + 1:1 原图生成器为默认视图；iOS 不启用被系统裁切的网页全屏贴膜
-    pwaScreen: 'home', // 'home' | 'applying' | 'inspect'
+    view: 'landing',
+    pwaScreen: 'home',
     genType: 'outline', // 'outline' | 'ruler'
     colorKey: 'white',
     lineWidthPx: 2,
+    calibrationSource: 'auto', // 'auto' | 'preset' | 'manual'
+    selectedPresetId: 'auto',
     cutout: profile.cutout,
     cutoutYCss: profile.cutoutYCss,
     cornerRadiusCss: profile.radiusCss,
@@ -79,12 +102,11 @@
     return Math.min(max, Math.max(min, v));
   }
 
-  // Highlight recommended platform download button on Landing Page
+  // Highlight recommended platform download button
   const dlAndroid = document.getElementById('dl-android');
   const dlIOS = document.getElementById('dl-ios');
   if (isIOS) {
     dlIOS.classList.add('recommended');
-    // Put iOS card first for iPhone visitors
     dlIOS.parentElement.prepend(dlIOS);
   } else {
     dlAndroid.classList.add('recommended');
@@ -105,6 +127,53 @@
     c.arcTo(x, y, x + rad, y, rad);
     c.closePath();
     c.stroke();
+  }
+
+  function drawCutout(c, physW, dpr, strokePx, cutout, cutoutYCss) {
+    if (cutout === 'island') {
+      const padPx = Math.round(1.5 * dpr) + strokePx;
+      const cw = 126 * dpr + padPx * 2;
+      const ch = 37 * dpr + padPx * 2;
+      const cx = (physW - cw) / 2;
+      const cy = Math.max(2, cutoutYCss * dpr - padPx);
+      strokeRoundedRect(c, cx, cy, cw, ch, ch / 2);
+    } else if (cutout === 'pill') {
+      const padPx = Math.round(1.2 * dpr) + strokePx;
+      const cw = 74 * dpr + padPx * 2;
+      const ch = 24 * dpr + padPx * 2;
+      const cx = (physW - cw) / 2;
+      const cy = Math.max(2, cutoutYCss * dpr - padPx);
+      strokeRoundedRect(c, cx, cy, cw, ch, ch / 2);
+    } else if (cutout === 'triple') {
+      // 华为 Mate 居中三挖孔 / 药丸包络
+      const padPx = Math.round(1.2 * dpr) + strokePx;
+      const cw = 96 * dpr + padPx * 2;
+      const ch = 22 * dpr + padPx * 2;
+      const cx = (physW - cw) / 2;
+      const cy = Math.max(2, cutoutYCss * dpr - padPx);
+      strokeRoundedRect(c, cx, cy, cw, ch, ch / 2);
+    } else if (cutout === 'hole') {
+      const r = 10 * dpr + strokePx;
+      const cx = physW / 2;
+      const cy = Math.max(r + 2, cutoutYCss * dpr + r);
+      c.beginPath();
+      c.arc(cx, cy, r, 0, Math.PI * 2);
+      c.stroke();
+    } else if (cutout === 'notch') {
+      const nw = 162 * dpr;
+      const nh = 31 * dpr;
+      const r = 18 * dpr;
+      const x1 = (physW - nw) / 2;
+      const x2 = x1 + nw;
+      c.beginPath();
+      c.moveTo(x1, 0);
+      c.lineTo(x1, nh - r);
+      c.quadraticCurveTo(x1, nh, x1 + r, nh);
+      c.lineTo(x2 - r, nh);
+      c.quadraticCurveTo(x2, nh, x2, nh - r);
+      c.lineTo(x2, 0);
+      c.stroke();
+    }
   }
 
   function renderOutlineToContext(c, physW, physH, dpr, opts) {
@@ -135,29 +204,14 @@
       c.restore();
     }
 
-    if (opts.cutout === 'island') {
-      // 向外微扩 1.5pt，避免白线被灵动岛物理黑色玻璃边缘压住
-      const padPx = Math.round(1.5 * dpr) + strokePx;
-      const cw = 126 * dpr + padPx * 2;
-      const ch = 37 * dpr + padPx * 2;
-      const cx = (physW - cw) / 2;
-      const cy = Math.max(2, opts.cutoutYCss * dpr - padPx);
-      strokeRoundedRect(c, cx, cy, cw, ch, ch / 2);
-    } else if (opts.cutout === 'hole') {
-      const r = 10 * dpr + strokePx;
-      const cx = physW / 2;
-      const cy = Math.max(r + 2, opts.cutoutYCss * dpr + r);
-      c.beginPath();
-      c.arc(cx, cy, r, 0, Math.PI * 2);
-      c.stroke();
-    }
+    drawCutout(c, physW, dpr, strokePx, opts.cutout, opts.cutoutYCss);
 
     if (opts.drawCenterWatermark) {
       c.save();
       c.fillStyle = 'rgba(255, 255, 255, 0.22)';
       c.textAlign = 'center';
       c.font = `600 ${Math.round(20 * dpr)}px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif`;
-      c.fillText('强迫症贴膜 · 1:1 校准原图', physW / 2, physH * 0.48);
+      c.fillText('强迫症贴膜 · 校准图', physW / 2, physH * 0.48);
       c.font = `400 ${Math.round(13 * dpr)}px ui-monospace, Menlo, monospace`;
       c.fillText(`${physW} × ${physH} px · ${opts.lineWidthPx}px 边框`, physW / 2, physH * 0.48 + Math.round(32 * dpr));
       c.restore();
@@ -207,21 +261,52 @@
     }
   }
 
-  // ==================== 1:1 PNG GENERATOR ====================
+  // ==================== 3-TIER CALIBRATION GENERATOR ====================
   const genResBadge = document.getElementById('gen-res-badge');
   const genColorRow = document.getElementById('gen-color-row');
   const genWidthRow = document.getElementById('gen-width-row');
   const genAxisRow = document.getElementById('gen-axis-row');
+  const genPresetSelect = document.getElementById('gen-preset-select');
+  const calibrateModeTag = document.getElementById('calibrate-mode-tag');
   const genCutout = document.getElementById('gen-cutout');
   const genCenterAxis = document.getElementById('gen-center-axis');
   const genRadius = document.getElementById('gen-radius');
   const genRadiusVal = document.getElementById('gen-radius-val');
+  const genCutoutYRow = document.getElementById('gen-cutout-y-row');
+  const genCutoutY = document.getElementById('gen-cutout-y');
+  const genCutoutYVal = document.getElementById('gen-cutout-y-val');
+  const btnGeneratePng = document.getElementById('btn-generate-png');
   const genPreviewBox = document.getElementById('gen-preview-box');
   const genOutputImg = document.getElementById('gen-output-img');
   const genOutputSize = document.getElementById('gen-output-size');
   const genDownloadLink = document.getElementById('gen-download-link');
+  const copyFeedback = document.getElementById('copy-feedback');
 
   let currentBlobUrl = null;
+
+  async function loadDevicePresets() {
+    try {
+      const res = await fetch('./presets.json');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data.groups)) return;
+
+      for (const grp of data.groups) {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = grp.group;
+        for (const item of grp.items) {
+          presetMap.set(item.id, item);
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          opt.textContent = item.name;
+          optgroup.appendChild(opt);
+        }
+        genPresetSelect.appendChild(optgroup);
+      }
+    } catch (_) {
+      // 网络离线或加载失败时保持自动估算与手动微调可用
+    }
+  }
 
   function syncGeneratorUI() {
     genResBadge.textContent = `${profile.physW} × ${profile.physH} px`;
@@ -229,11 +314,24 @@
     genCenterAxis.checked = state.showCenterAxis;
     genRadius.value = String(state.cornerRadiusCss);
     genRadiusVal.textContent = `${state.cornerRadiusCss} pt`;
+    genCutoutY.value = String(state.cutoutYCss);
+    genCutoutYVal.textContent = `${state.cutoutYCss} pt`;
+    genCutoutYRow.classList.toggle('hidden', state.cutout === 'none' || state.cutout === 'notch');
 
     const isOutline = state.genType === 'outline';
     genColorRow.classList.toggle('hidden', !isOutline);
     genWidthRow.classList.toggle('hidden', !isOutline);
     genAxisRow.classList.toggle('hidden', !isOutline);
+    btnGeneratePng.textContent = isOutline ? '生成贴膜校准图' : '生成挡屏标尺图';
+
+    if (state.calibrationSource === 'auto') {
+      calibrateModeTag.textContent = '自动估算';
+    } else if (state.calibrationSource === 'preset') {
+      const p = presetMap.get(state.selectedPresetId);
+      calibrateModeTag.textContent = p ? '已选机型' : '机型预设';
+    } else {
+      calibrateModeTag.textContent = '手动微调';
+    }
 
     document.querySelectorAll('#gen-type-pills .pill').forEach((b) => {
       b.classList.toggle('active', b.dataset.gentype === state.genType);
@@ -246,7 +344,7 @@
     });
   }
 
-  function generateNativePNG() {
+  function generateCalibrationPNG() {
     const offscreen = document.createElement('canvas');
     offscreen.width = profile.physW;
     offscreen.height = profile.physH;
@@ -287,7 +385,7 @@
     if (!btn) return;
     state.genType = btn.dataset.gentype;
     syncGeneratorUI();
-    if (!genPreviewBox.classList.contains('hidden')) generateNativePNG();
+    if (!genPreviewBox.classList.contains('hidden')) generateCalibrationPNG();
   });
 
   document.getElementById('gen-color-pills').addEventListener('click', (e) => {
@@ -295,7 +393,7 @@
     if (!btn) return;
     state.colorKey = btn.dataset.color;
     syncGeneratorUI();
-    if (!genPreviewBox.classList.contains('hidden')) generateNativePNG();
+    if (!genPreviewBox.classList.contains('hidden')) generateCalibrationPNG();
   });
 
   document.getElementById('gen-width-pills').addEventListener('click', (e) => {
@@ -303,31 +401,91 @@
     if (!btn) return;
     state.lineWidthPx = Number(btn.dataset.width);
     syncGeneratorUI();
-    if (!genPreviewBox.classList.contains('hidden')) generateNativePNG();
-  });
-
-  genCutout.addEventListener('change', () => {
-    state.cutout = genCutout.value;
-    if (!genPreviewBox.classList.contains('hidden')) generateNativePNG();
+    if (!genPreviewBox.classList.contains('hidden')) generateCalibrationPNG();
   });
 
   genCenterAxis.addEventListener('change', () => {
     state.showCenterAxis = genCenterAxis.checked;
-    if (!genPreviewBox.classList.contains('hidden')) generateNativePNG();
+    if (!genPreviewBox.classList.contains('hidden')) generateCalibrationPNG();
+  });
+
+  genPresetSelect.addEventListener('change', () => {
+    const val = genPresetSelect.value;
+    state.selectedPresetId = val;
+    if (val === 'auto') {
+      state.calibrationSource = 'auto';
+      state.cornerRadiusCss = profile.radiusCss;
+      state.cutout = profile.cutout;
+      state.cutoutYCss = profile.cutoutYCss;
+    } else {
+      const preset = presetMap.get(val);
+      if (preset) {
+        state.calibrationSource = 'preset';
+        state.cornerRadiusCss = preset.cornerRadiusCss;
+        state.cutout = preset.cutout;
+        state.cutoutYCss = preset.cutoutYCss;
+      }
+    }
+    syncGeneratorUI();
+    if (!genPreviewBox.classList.contains('hidden')) generateCalibrationPNG();
+  });
+
+  genCutout.addEventListener('change', () => {
+    state.cutout = genCutout.value;
+    state.calibrationSource = 'manual';
+    syncGeneratorUI();
+    if (!genPreviewBox.classList.contains('hidden')) generateCalibrationPNG();
   });
 
   genRadius.addEventListener('input', () => {
     state.cornerRadiusCss = Number(genRadius.value);
+    state.calibrationSource = 'manual';
     syncGeneratorUI();
-    if (!genPreviewBox.classList.contains('hidden')) generateNativePNG();
+    if (!genPreviewBox.classList.contains('hidden')) generateCalibrationPNG();
   });
 
-  document.getElementById('btn-generate-png').addEventListener('click', generateNativePNG);
+  genCutoutY.addEventListener('input', () => {
+    state.cutoutYCss = Number(genCutoutY.value);
+    state.calibrationSource = 'manual';
+    syncGeneratorUI();
+    if (!genPreviewBox.classList.contains('hidden')) generateCalibrationPNG();
+  });
+
+  document.getElementById('btn-reset-auto').addEventListener('click', () => {
+    state.calibrationSource = 'auto';
+    state.selectedPresetId = 'auto';
+    genPresetSelect.value = 'auto';
+    state.cornerRadiusCss = profile.radiusCss;
+    state.cutout = profile.cutout;
+    state.cutoutYCss = profile.cutoutYCss;
+    syncGeneratorUI();
+    if (!genPreviewBox.classList.contains('hidden')) generateCalibrationPNG();
+  });
+
+  document.getElementById('btn-copy-preset').addEventListener('click', async () => {
+    const snippet = JSON.stringify({
+      id: 'my-device-id',
+      name: '请填写你的机型名称',
+      screenPx: `${profile.physW}x${profile.physH}`,
+      dpr: profile.dpr,
+      cornerRadiusCss: state.cornerRadiusCss,
+      cutout: state.cutout,
+      cutoutYCss: state.cutoutYCss
+    }, null, 2);
+    try {
+      await navigator.clipboard.writeText(snippet);
+      copyFeedback.classList.remove('hidden');
+    } catch (_) {
+      window.prompt('复制以下 JSON 参数去 GitHub 提交 PR：', snippet);
+    }
+  });
+
+  btnGeneratePng.addEventListener('click', generateCalibrationPNG);
   document.getElementById('btn-hide-preview').addEventListener('click', () => {
     genPreviewBox.classList.add('hidden');
   });
 
-  // ==================== FULLSCREEN PWA MODE ====================
+  // ==================== FULLSCREEN WEB MODE (Android / Desktop only) ====================
   const landingView = document.getElementById('landing-view');
   const pwaAppView = document.getElementById('pwa-app-view');
   const btnLaunchPwa = document.getElementById('btn-launch-pwa');
@@ -464,7 +622,7 @@
       : (isMobileTouch ? '建议调高屏幕亮度 · 双指静止长按 1 秒退出' : '桌面预览：空格显隐线条 · Esc 退出');
   }
 
-  // 能力裁剪：iOS 浏览器与主屏 PWA 均存在底部系统硬裁切与状态栏遮挡，直接隐藏网页全屏贴膜入口
+  // 能力裁剪：iOS 浏览器与主屏 PWA 均存在底部系统硬裁切与状态栏遮挡，隐藏网页全屏贴膜入口
   if (isIOS) {
     btnLaunchPwa.classList.add('hidden');
   }
@@ -484,7 +642,7 @@
     syncGeneratorUI();
   });
 
-  // Sensors for PWA mode
+  // Sensors for Android / mobile fullscreen mode
   let orientationActive = false;
   let motionActive = false;
   let smoothRoll = 0;
@@ -494,17 +652,6 @@
   let firstTapTime = null;
   let lastPeakTime = 0;
   let tapCooldownUntil = 0;
-
-  async function requestMotionPermissions(needOrient, needMotion) {
-    try {
-      if (needOrient && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        await DeviceOrientationEvent.requestPermission();
-      }
-      if (needMotion && typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-        await DeviceMotionEvent.requestPermission();
-      }
-    } catch (_) {}
-  }
 
   function handleOrientation(e) {
     if (e.gamma == null || e.beta == null) return;
@@ -576,7 +723,7 @@
     levelOverlay.classList.add('hidden');
   }
 
-  // Two-finger hold exit in PWA applying mode
+  // Two-finger hold exit
   const activeTouches = new Map();
   let holdStartMs = null;
   let holdRaf = null;
@@ -691,7 +838,6 @@
     }
   }
 
-  // PWA controls
   document.getElementById('pwa-color-pills').addEventListener('click', (e) => {
     const btn = e.target.closest('.pill');
     if (!btn) return;
@@ -708,8 +854,7 @@
     resizeAndDrawPWA();
   });
 
-  pwaToggleLevel.addEventListener('change', async () => {
-    if (pwaToggleLevel.checked) await requestMotionPermissions(true, false);
+  pwaToggleLevel.addEventListener('change', () => {
     state.showLevel = pwaToggleLevel.checked;
     syncSensors();
   });
@@ -719,8 +864,7 @@
     resizeAndDrawPWA();
   });
 
-  document.getElementById('btn-start-applying').addEventListener('click', async () => {
-    await requestMotionPermissions(state.showLevel, true);
+  document.getElementById('btn-start-applying').addEventListener('click', () => {
     state.pwaScreen = 'applying';
     state.showOutlineInApplying = true;
     pwaHome.classList.add('hidden');
@@ -798,6 +942,7 @@
     });
   }
 
+  loadDevicePresets();
   syncGeneratorUI();
   switchToView(state.view);
 })();

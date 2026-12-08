@@ -7,15 +7,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="强迫症贴膜" />
-  <meta name="description" content="强迫症贴膜官网：三端纯原生不到 1MB 的贴膜与开箱验屏工具，同时免费提供本机 1:1 高清校准图生成与无地址栏全屏 PWA 工具。" />
-  <title>强迫症贴膜 · 官网与 1:1 校准图生成</title>
+  <meta name="description" content="强迫症贴膜官网：三端纯原生不到 1MB 的贴膜与开箱验屏工具，同时免费提供本机 1:1 贴膜校准图生成。" />
+  <title>强迫症贴膜 · 官网与校准图生成</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
   <link rel="icon" type="image/png" href="./icon-512.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- ==================== 模式一：产品官网 + 1:1 原图生成器（普通浏览器默认视图，绝不画错位外框） ==================== -->
+  <!-- ==================== 模式一：产品官网 + 校准图生成器 ==================== -->
   <div id="landing-view" class="landing-view">
     <nav class="top-nav">
       <div class="brand">
@@ -23,7 +23,8 @@
         <span class="brand-name">强迫症贴膜</span>
       </div>
       <div class="nav-links">
-        <a href="#generator">1:1 校准图</a>
+        <a href="#why">痛点与用法</a>
+        <a href="#generator">生成校准图</a>
         <a href="https://github.com/oldSix23/ocd-screen-protector" target="_blank" rel="noopener">GitHub</a>
       </div>
     </nav>
@@ -31,17 +32,17 @@
     <main class="container">
       <!-- Hero -->
       <section class="hero">
-        <div class="badge">开源纯原生 · Android 932 KB · iOS 215 KB</div>
+        <div class="badge">开源纯原生 · Android 932 KB · iOS 215 KB · 免费无广告</div>
         <h1>黑边不挡屏，擦屏不乱跳</h1>
         <p class="hero-desc">
-          覆盖<strong>黑边钢化膜、无黑边全透明膜、水凝软膜、UV 胶膜与新机开箱验屏</strong>。
-          自动读取本机真实屏幕轮廓，免碰屏幕秒切纯黑查灰，贴完定量测挡屏与气泡。
+          覆盖<strong>黑边钢化膜、无黑边全透明膜、水凝软膜、UV 光固膜与新机开箱验屏</strong>全场景。
+          自动读取手机真实屏幕轮廓，屏内防误触随便擦，免手碰秒切纯黑查灰，贴完定量测挡屏与气泡。
         </p>
 
         <div class="download-grid" id="download-grid">
           <a id="dl-android" class="dl-btn" href="https://github.com/oldSix23/ocd-screen-protector/releases/latest/download/OCDScreenProtector-android.apk">
             <span class="dl-title">下载 Android 版（.apk）</span>
-            <span class="dl-meta">932 KB · 真正无弹窗音量键 · 原生 R 角与挖孔</span>
+            <span class="dl-meta">932 KB · 直接安装 · 无弹窗拦截音量键 · 原生 R 角与挖孔</span>
           </a>
           <a id="dl-ios" class="dl-btn" href="https://github.com/oldSix23/ocd-screen-protector/releases/latest/download/OCDScreenProtector-sideload-unsigned.ipa">
             <span class="dl-title">下载 iOS 侧载版（.ipa）</span>
@@ -49,51 +50,71 @@
           </a>
         </div>
 
+        <p class="install-note">
+          Android 下载后直接点击安装；iOS 可用巨魔 TrollStore 永久免签，或用 Sideloadly / AltStore 签名装机后信任证书。
+        </p>
+
         <div class="hero-subactions">
-          <a href="https://github.com/oldSix23/ocd-screen-protector/releases/latest" target="_blank" rel="noopener" class="link-muted">查看全部 Releases 与安装说明 →</a>
-          <button type="button" id="btn-launch-pwa" class="link-accent">浏览器全屏贴膜体验</button>
+          <a href="#generator" class="link-accent">不装 App？点此生成贴膜校准图 ↓</a>
+          <a href="https://github.com/oldSix23/ocd-screen-protector/releases/latest" target="_blank" rel="noopener" class="link-muted">查看全部 Releases →</a>
+          <button type="button" id="btn-launch-pwa" class="link-muted-btn">浏览器全屏贴膜体验</button>
         </div>
       </section>
 
-      <!-- 核心亮点四宫格 -->
-      <section class="features-grid" aria-label="核心特性">
-        <article class="feat-card">
-          <h3>黑边膜零挡屏对位</h3>
-          <p>按设备真实物理像素紧贴显示区（AA 区）边缘描边，自动贴合 R 角与顶部挖孔/灵动岛，告别网图模糊错位。</p>
-        </article>
-        <article class="feat-card">
-          <h3>擦屏防误触 &amp; 免碰切纯黑</h3>
-          <p>贴膜态吞噬一切单指点击与擦拭滑动；按任意音量键、离线语音口令或操作按钮即可免触碰秒隐线条查微尘。</p>
-        </article>
-        <article class="feat-card">
-          <h3>无黑边膜 &amp; UV 膜专属辅助</h3>
-          <p>内置可选<strong>中心对齐十字虚线</strong>（全透明/水凝膜防贴斜）与<strong>高精度十字水平仪</strong>（UV 胶膜 0.0° 放平防溢胶）。</p>
-        </article>
-        <article class="feat-card">
-          <h3>开箱验屏 &amp; 贴后验收三合一</h3>
-          <p><code>1/2/4/6/8px</code> 挡屏标尺（实时换算 mm）+ 最高亮度纯白照气泡 + 纯黑/红/绿/蓝/灰坏点偏色检测。</p>
-        </article>
+      <!-- 整合 GitHub 第一部分：痛点对比图 + 三大界面一览 + 极简 3 步 -->
+      <section id="why" class="showcase-section">
+        <div class="section-head">
+          <div class="section-kicker">它解决什么问题？</div>
+          <h2>把繁琐的贴膜与验屏，收进一个极简工具</h2>
+        </div>
+
+        <div class="svg-frame">
+          <img src="./assets/hero-overview.svg" alt="传统贴膜痛点与强迫症贴膜解决方案对比" loading="lazy" />
+        </div>
+
+        <div class="svg-frame">
+          <img src="./assets/screens-showcase.svg" alt="首页实时预览、贴膜锁屏态、开箱验屏与贴后验收三大界面一览" loading="lazy" />
+        </div>
+
+        <div class="steps-grid" aria-label="极简 3 步使用指南">
+          <article class="step-card">
+            <span class="step-num mono">01</span>
+            <h3>打开即预览，零配置</h3>
+            <p>首页背景实时画出紧贴屏幕 AA 区边缘的 R 角与顶部孔位轮廓；可一键切线色（白/绿/红）、线宽，按需开十字水平仪（UV 膜）或中心十字虚线（无黑边/水凝膜）。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num mono">02</span>
+            <h3>一屏清灰对位，免碰切纯黑</h3>
+            <p>进入贴膜模式自动提亮常亮、屏蔽屏内单指擦拭；99% 面积即 OLED 纯黑可直接清灰落膜，按音量键 / 离线语音 / 操作按钮可瞬隐线条做 100% 纯黑查微尘。</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num mono">03</span>
+            <h3>贴后定量验收 &amp; 开箱验屏</h3>
+            <p><code>1/2/4/6/8px</code> 挡屏标尺（实时换算 mm，1px 绿线可见即零挡屏）+ 最高亮纯白照气泡 + 纯黑/红/绿/蓝/灰阶坏点与偏色检测。</p>
+          </article>
+        </div>
       </section>
 
-      <!-- 零安装实用工具：本机 1:1 高清静态校准图 PNG 生成器 -->
+      <!-- 零安装工具：三层校准体系的校准图生成器 -->
       <section id="generator" class="generator-section">
         <div class="section-head">
-          <div class="section-kicker">无需安装 App · 纯浏览器本地生成</div>
-          <h2>一键生成本机 1:1 高清校准原图（PNG）</h2>
+          <div class="section-kicker">免安装备用方案 · 浏览器本地无损合成</div>
+          <h2>在线生成贴膜校准图</h2>
           <p>
-            不方便安装原生 App？直接按你当前设备真实全屏分辨率
+            不方便安装原生 App？按你当前设备真实分辨率
             <code id="gen-res-badge" class="mono">检测中…</code>
-            生成无损 PNG，<strong>长按存入系统相册</strong>后全屏打开，不受浏览器地址栏遮挡！
+            直接生成无损 PNG，<strong>长按存入系统相册</strong>后全屏打开，完全不受浏览器地址栏遮挡。
           </p>
         </div>
 
         <div class="gen-card">
+          <!-- 第一层：极简默认高频项（开箱直接点生成） -->
           <div class="gen-controls">
             <div class="gen-row">
-              <span class="gen-label">生成类型</span>
+              <span class="gen-label">校准图类型</span>
               <div class="pill-group" id="gen-type-pills">
-                <button type="button" class="pill active" data-gentype="outline">贴膜对位轮廓图</button>
-                <button type="button" class="pill" data-gentype="ruler">贴后挡屏标尺图</button>
+                <button type="button" class="pill active" data-gentype="outline">贴膜对位图</button>
+                <button type="button" class="pill" data-gentype="ruler">挡屏标尺图</button>
               </div>
             </div>
 
@@ -115,51 +136,96 @@
               </div>
             </div>
 
-            <div class="gen-row">
-              <span class="gen-label">顶部孔位</span>
-              <select id="gen-cutout" class="select-input">
-                <option value="none">不显示</option>
-                <option value="island">药丸 / 灵动岛</option>
-                <option value="hole">居中单挖孔</option>
-              </select>
-            </div>
-
             <div class="gen-row" id="gen-axis-row">
-              <span class="gen-label">中心对齐十字虚线（无黑边/水凝膜）</span>
+              <div class="label-stack">
+                <span class="gen-label">中心对齐十字虚线</span>
+                <span class="control-sub">适合无黑边全透明膜、水凝软膜居中对齐</span>
+              </div>
               <label class="switch">
                 <input type="checkbox" id="gen-center-axis" />
                 <span class="slider"></span>
               </label>
             </div>
 
-            <div class="gen-slider">
-              <div class="slider-head">
-                <span>圆角半径微调</span>
-                <span id="gen-radius-val" class="mono accent">55 pt</span>
+            <!-- 第二 & 三层（默认折叠，普通用户无需研究）：机型预设库 + 手动微调 -->
+            <details class="calibrate-details" id="calibrate-details">
+              <summary class="calibrate-summary">
+                <span>圆角或孔位不准？选择机型预设 / 手动微调</span>
+                <span id="calibrate-mode-tag" class="mode-tag">自动估算</span>
+              </summary>
+
+              <div class="calibrate-body">
+                <!-- 第二层：热门机型与通用形态预设（来自 web/presets.json） -->
+                <div class="tier-block">
+                  <div class="tier-label">方式一：按热门机型 / 屏幕形态一键套用</div>
+                  <select id="gen-preset-select" class="select-input full-width">
+                    <option value="auto">自动按当前屏幕分辨率估算（默认）</option>
+                  </select>
+                </div>
+
+                <!-- 第三层：手动微调滑块 -->
+                <div class="tier-block">
+                  <div class="tier-label">方式二：手动微调参数（适配冷门机 / 新机型）</div>
+
+                  <div class="gen-row">
+                    <span class="gen-label-sm">顶部孔位形态</span>
+                    <select id="gen-cutout" class="select-input">
+                      <option value="none">不显示</option>
+                      <option value="island">药丸 / 灵动岛</option>
+                      <option value="hole">居中单挖孔</option>
+                      <option value="pill">药丸双挖孔</option>
+                      <option value="triple">居中三挖孔</option>
+                      <option value="notch">传统刘海</option>
+                    </select>
+                  </div>
+
+                  <div class="gen-slider">
+                    <div class="slider-head">
+                      <span>圆角曲率半径</span>
+                      <span id="gen-radius-val" class="mono accent">55 pt</span>
+                    </div>
+                    <input type="range" id="gen-radius" min="0" max="72" step="1" value="55" />
+                  </div>
+
+                  <div class="gen-slider" id="gen-cutout-y-row">
+                    <div class="slider-head">
+                      <span>孔位距顶边位置</span>
+                      <span id="gen-cutout-y-val" class="mono accent">12 pt</span>
+                    </div>
+                    <input type="range" id="gen-cutout-y" min="4" max="32" step="1" value="12" />
+                  </div>
+                </div>
+
+                <div class="calibrate-footer">
+                  <button type="button" id="btn-copy-preset" class="chip-btn">复制当前参数贡献给机型库</button>
+                  <button type="button" id="btn-reset-auto" class="text-btn">恢复自动估算</button>
+                </div>
+                <p id="copy-feedback" class="copy-feedback hidden">
+                  已复制 JSON 参数！欢迎前往 <a href="https://github.com/oldSix23/ocd-screen-protector/blob/main/web/presets.json" target="_blank" rel="noopener">GitHub web/presets.json</a> 提交 PR 补充你的机型。
+                </p>
               </div>
-              <input type="range" id="gen-radius" min="0" max="72" step="1" value="55" />
-            </div>
+            </details>
 
             <div class="gen-actions">
-              <button type="button" id="btn-generate-png" class="primary-btn">生成本机 1:1 高清原图</button>
+              <button type="button" id="btn-generate-png" class="primary-btn">生成贴膜校准图</button>
             </div>
           </div>
 
           <!-- 生成后的实时预览与保存区 -->
           <div id="gen-preview-box" class="gen-preview-box hidden">
-            <div class="preview-hint">已生成 <span id="gen-output-size" class="mono accent"></span> 无损原图：<strong>手机长按下方图片即可存相册</strong>，或点按钮直接下载</div>
+            <div class="preview-hint">已生成 <span id="gen-output-size" class="mono accent"></span> 无损原图：<strong>手机长按下方图片即可存相册</strong>，或点按钮下载</div>
             <div class="preview-frame">
-              <img id="gen-output-img" alt="本机 1:1 贴膜校准原图" />
+              <img id="gen-output-img" alt="贴膜校准图预览" />
             </div>
             <div class="preview-footer">
-              <a id="gen-download-link" class="secondary-btn" download="ocd-screen-protector-calibration.png">下载 PNG 原图</a>
+              <a id="gen-download-link" class="secondary-btn" download="ocd-calibration.png">保存 PNG 图片</a>
               <button type="button" id="btn-hide-preview" class="text-btn">收起预览</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 三端对比说明 -->
+      <!-- 全平台纯原生支持表 -->
       <section class="compare-section">
         <h2>全平台纯原生支持</h2>
         <div class="table-wrap">
@@ -197,7 +263,7 @@
       </section>
 
       <footer class="site-footer">
-        <p>开源项目 · <a href="https://github.com/oldSix23/ocd-screen-protector" target="_blank" rel="noopener">oldSix23/ocd-screen-protector</a></p>
+        <p>开源免费 · <a href="https://github.com/oldSix23/ocd-screen-protector" target="_blank" rel="noopener">oldSix23/ocd-screen-protector</a> · 欢迎 Star 与贡献机型预设</p>
       </footer>
     </main>
   </div>
@@ -216,12 +282,11 @@
       <div id="level-readout" class="level-readout">0.0°</div>
     </div>
 
-    <!-- PWA 首页预览卡 -->
     <main id="pwa-home" class="center-layer">
       <section class="glass-card" aria-label="全屏贴膜设置">
         <header class="card-header">
           <h2>强迫症贴膜</h2>
-          <p class="subtitle">全屏 PWA 模式 · 屏内防误触</p>
+          <p class="subtitle">浏览器真全屏模式 · 屏内防误触</p>
         </header>
 
         <div class="controls-group">
@@ -275,12 +340,11 @@
 
         <footer class="card-footer">
           <button type="button" id="btn-open-inspect" class="text-btn strong">贴后验收 / 验屏</button>
-          <button type="button" id="btn-back-landing" class="text-btn">官网 / 生成原图</button>
+          <button type="button" id="btn-back-landing" class="text-btn">返回官网</button>
         </footer>
       </section>
     </main>
 
-    <!-- 贴膜锁屏吞噬层 -->
     <div id="applying-guard" class="applying-guard hidden">
       <div id="entry-toast" class="entry-toast hidden">
         <div id="toast-line-1" class="toast-title">一屏直接清灰与对位</div>
@@ -296,7 +360,6 @@
       </div>
     </div>
 
-    <!-- 贴后验收 & 开箱验屏层 -->
     <div id="inspect-layer" class="inspect-layer hidden">
       <div id="inspect-legend" class="inspect-legend hidden">
         <h2>贴后挡屏验收标尺</h2>

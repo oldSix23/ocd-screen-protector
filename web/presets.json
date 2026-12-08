@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "description": "强迫症贴膜热门机型圆角与顶部孔位预设库（欢迎社区提 PR 补充或微调机型参数）",
+  "groups": [
+    {
+      "group": "通用形态模板",
+      "items": [
+        { "id": "tpl-modern-round", "name": "主流大圆角单孔直屏 / 微曲屏", "cornerRadiusCss": 38, "cutout": "hole", "cutoutYCss": 10 },
+        { "id": "tpl-sharp-ultra", "name": "方正硬朗极小圆角（如 Ultra 系列）", "cornerRadiusCss": 6, "cutout": "hole", "cutoutYCss": 10 },
+        { "id": "tpl-pill-front", "name": "顶部药丸双挖孔 / 灵动屏", "cornerRadiusCss": 44, "cutout": "pill", "cutoutYCss": 11 },
+        { "id": "tpl-no-cutout", "name": "屏下前摄 / 无挖孔直屏", "cornerRadiusCss": 28, "cutout": "none", "cutoutYCss": 10 }
+      ]
+    },
+    {
+      "group": "Apple iPhone",
+      "items": [
+        { "id": "iphone-62-island", "name": "iPhone Pro 极窄边大圆角（灵动岛 · 62pt）", "cornerRadiusCss": 62, "cutout": "island", "cutoutYCss": 14 },
+        { "id": "iphone-55-island", "name": "iPhone 灵动岛标准圆角（55pt）", "cornerRadiusCss": 55, "cutout": "island", "cutoutYCss": 11 },
+        { "id": "iphone-53-notch", "name": "iPhone Plus / Max 刘海屏（53pt）", "cornerRadiusCss": 53, "cutout": "notch", "cutoutYCss": 0 },
+        { "id": "iphone-47-notch", "name": "iPhone 标准刘海屏（47pt）", "cornerRadiusCss": 47, "cutout": "notch", "cutoutYCss": 0 },
+        { "id": "iphone-44-mini", "name": "iPhone mini 小屏刘海（44pt）", "cornerRadiusCss": 44, "cutout": "notch", "cutoutYCss": 0 },
+        { "id": "iphone-39-x", "name": "iPhone X / XS / 11 Pro（39pt）", "cornerRadiusCss": 39, "cutout": "notch", "cutoutYCss": 0 },
+        { "id": "iphone-se", "name": "iPhone SE / 非全面屏（直角）", "cornerRadiusCss": 0, "cutout": "none", "cutoutYCss": 0 }
+      ]
+    },
+    {
+      "group": "华为 / HarmonyOS",
+      "items": [
+        { "id": "hw-mate-triple", "name": "华为 Mate 系列（三挖孔 / 药丸）", "cornerRadiusCss": 44, "cutout": "triple", "cutoutYCss": 10 },
+        { "id": "hw-mate-single", "name": "华为 Mate 标准版（居中单挖孔）", "cornerRadiusCss": 42, "cutout": "hole", "cutoutYCss": 10 },
+        { "id": "hw-pura-hole", "name": "华为 Pura 系列（微曲居中单挖孔）", "cornerRadiusCss": 40, "cutout": "hole", "cutoutYCss": 10 }
+      ]
+    },
+    {
+      "group": "小米 / Redmi",
+      "items": [
+        { "id": "mi-compact-flat", "name": "小米小尺寸直屏旗舰（13 / 14 / 15）", "cornerRadiusCss": 42, "cutout": "hole", "cutoutYCss": 10 },
+        { "id": "mi-pro-micro", "name": "小米 Pro / Ultra 等深微曲屏", "cornerRadiusCss": 40, "cutout": "hole", "cutoutYCss": 10 },
+        { "id": "redmi-k-flat", "name": "Redmi K 系列直屏", "cornerRadiusCss": 36, "cutout": "hole", "cutoutYCss": 10 }
+      ]
+    },
+    {
+      "group": "三星 Galaxy",
+      "items": [
+        { "id": "sam-s24-ultra", "name": "Galaxy S23 / S24 Ultra（硬朗直角）", "cornerRadiusCss": 2, "cutout": "hole", "cutoutYCss": 10 },
+        { "id": "sam-s25-ultra", "name": "Galaxy S25 Ultra（微圆角直屏）", "cornerRadiusCss": 24, "cutout": "hole", "cutoutYCss": 10 },
+        { "id": "sam-s-base", "name": "Galaxy S 标准版 / Plus", "cornerRadiusCss": 38, "cutout": "hole", "cutoutYCss": 10 }
+      ]
+    },
+    {
+      "group": "vivo / OPPO / 一加 / 荣耀",
+      "items": [
+        { "id": "vivo-x-flagship", "name": "vivo X 系列（直屏 / 等深微曲）", "cornerRadiusCss": 40, "cutout": "hole", "cutoutYCss": 10 },
+        { "id": "oppo-find-flagship", "name": "OPPO Find X / 一加数字旗舰", "cornerRadiusCss": 40, "cutout": "hole", "cutoutYCss": 10 },
+        { "id": "honor-magic-pill", "name": "荣耀 Magic 系列（药丸双挖孔）", "cornerRadiusCss": 44, "cutout": "pill", "cutoutYCss": 10 }
+      ]
+    }
+  ]
+}
