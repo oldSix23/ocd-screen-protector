@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// 首页：100% 真实全屏对位轮廓实时预览（所见即所得）+ 中央极简配置卡。
 struct HomePreviewView: View {
@@ -130,7 +131,11 @@ struct HomePreviewView: View {
 
                 // 主操作按钮
                 VStack(spacing: 8) {
-                    Button(action: onStartApplying) {
+                    Button {
+                        let generator = UIImpactFeedbackGenerator(style: .light)
+                        generator.impactOccurred()
+                        onStartApplying()
+                    } label: {
                         HStack(spacing: 8) {
                             Image(systemName: "viewfinder")
                                 .font(.system(size: 16, weight: .semibold))
@@ -144,8 +149,10 @@ struct HomePreviewView: View {
                             Color(red: 0.13, green: 1.0, blue: 0.53),
                             in: RoundedRectangle(cornerRadius: 14, style: .continuous)
                         )
+                        .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                     .buttonStyle(.plain)
+                    .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                     Text("\(prefs.triggerMode.shortHint) · 双指长按退出")
                         .font(.system(size: 11))

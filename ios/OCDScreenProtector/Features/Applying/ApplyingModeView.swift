@@ -17,7 +17,9 @@ struct ApplyingModeView: View {
 
     @State private var showOutline = true
     @State private var showEntryToast = true
+    @State private var isEdgeDeferActive = false
     @State private var toastHideTask: DispatchWorkItem?
+    @State private var triggerStartTask: DispatchWorkItem?
 
     private var activeCornerRadiusOverride: CGFloat? {
         prefs.manualCornerRadiusOverride ? CGFloat(prefs.manualCornerRadiusPt) : nil
@@ -70,7 +72,7 @@ struct ApplyingModeView: View {
         .ignoresSafeArea()
         .statusBarHidden(true)
         .persistentSystemOverlays(.hidden)
-        .defersSystemGestures(on: .all)
+        .defersSystemGestures(on: isEdgeDeferActive ? .all : [])
         .onAppear {
             startApplyingSession()
             scheduleEntryToastFade()
@@ -103,20 +105,31 @@ struct ApplyingModeView: View {
         if prefs.showLevelOverlay && prefs.capabilities.supportsLevelOverlay {
             levelMotion.start()
         }
-        triggerHub.start(
-            mode: prefs.triggerMode,
-            onToggleOutline: {
-                showOutline.toggle()
-            },
-            onExit: {
-                performExit()
-            }
-        )
+
+        // 等 fullScreenCover 转场落稳后再激活边缘双滑防误触与音量监听，避免与系统转场冲突
+        triggerStartTask?.cancel()
+        let task = DispatchWorkItem {
+            isEdgeDeferActive = true
+            triggerHub.start(
+                mode: prefs.triggerMode,
+                onToggleOutline: {
+                    showOutline.toggle()
+                },
+                onExit: {
+                    performExit()
+                }
+            )
+        }
+        triggerStartTask = task
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.22, execute: task)
     }
 
     private func stopApplyingSession() {
         toastHideTask?.cancel()
         toastHideTask = nil
+        triggerStartTask?.cancel()
+        triggerStartTask = nil
+        isEdgeDeferActive = false
         triggerHub.stop()
         levelMotion.stop()
         brightnessGuard.restore()

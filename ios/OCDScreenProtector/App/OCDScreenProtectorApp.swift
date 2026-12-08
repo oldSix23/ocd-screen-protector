@@ -16,10 +16,11 @@ struct OCDScreenProtectorApp: App {
     }
 }
 
-private enum AppScreen {
-    case home
+private enum ActiveModal: String, Identifiable {
     case applying
     case inspect
+
+    var id: String { rawValue }
 }
 
 private struct RootContainerView: View {
@@ -27,7 +28,7 @@ private struct RootContainerView: View {
     @ObservedObject var brightnessGuard: BrightnessGuard
 
     @Environment(\.displayScale) private var displayScale
-    @State private var screen: AppScreen = .home
+    @State private var activeModal: ActiveModal?
     @State private var lockedSafeAreaTop: CGFloat = 0
 
     var body: some View {
@@ -40,10 +41,21 @@ private struct RootContainerView: View {
             displayScale: displayScale
         )
 
-        ZStack {
-            // 非忽略安全区的隐形探测层：首帧可靠捕获顶部安全区高度（不裁剪主界面）
+        HomePreviewView(
+            prefs: prefs,
+            geometry: geometry,
+            safeAreaTop: safeTop,
+            onStartApplying: {
+                activeModal = .applying
+            },
+            onOpenInspect: {
+                activeModal = .inspect
+            }
+        )
+        .background(
+            // 仅作安全区高度探测，不包裹交互层，避免影响按钮点击命中区
             GeometryReader { proxy in
-                Color.clear
+                Color.black
                     .onAppear {
                         recordSafeAreaTop(proxy.safeAreaInsets.top, geometry: geometry)
                     }
@@ -52,58 +64,31 @@ private struct RootContainerView: View {
                     }
             }
             .allowsHitTesting(false)
-
-            // 全屏主界面层：真正 100% 铺满物理屏幕每一像素
-            Group {
-                switch screen {
-                case .home:
-                    HomePreviewView(
-                        prefs: prefs,
-                        geometry: geometry,
-                        safeAreaTop: safeTop,
-                        onStartApplying: {
-                            withAnimation(.easeInOut(duration: 0.18)) {
-                                screen = .applying
-                            }
-                        },
-                        onOpenInspect: {
-                            withAnimation(.easeInOut(duration: 0.18)) {
-                                screen = .inspect
-                            }
-                        }
-                    )
-
-                case .applying:
-                    ApplyingModeView(
-                        prefs: prefs,
-                        brightnessGuard: brightnessGuard,
-                        geometry: geometry,
-                        safeAreaTop: safeTop,
-                        onExit: {
-                            withAnimation(.easeInOut(duration: 0.18)) {
-                                screen = .home
-                            }
-                        }
-                    )
-
-                case .inspect:
-                    InspectModeView(
-                        prefs: prefs,
-                        brightnessGuard: brightnessGuard,
-                        geometry: geometry,
-                        safeAreaTop: safeTop,
-                        onClose: {
-                            withAnimation(.easeInOut(duration: 0.18)) {
-                                screen = .home
-                            }
-                        }
-                    )
-                }
+        )
+        .fullScreenCover(item: $activeModal) { modal in
+            switch modal {
+            case .applying:
+                ApplyingModeView(
+                    prefs: prefs,
+                    brightnessGuard: brightnessGuard,
+                    geometry: geometry,
+                    safeAreaTop: safeTop,
+                    onExit: {
+                        activeModal = nil
+                    }
+                )
+            case .inspect:
+                InspectModeView(
+                    prefs: prefs,
+                    brightnessGuard: brightnessGuard,
+                    geometry: geometry,
+                    safeAreaTop: safeTop,
+                    onClose: {
+                        activeModal = nil
+                    }
+                )
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .ignoresSafeArea()
         }
-        .background(Color.black.ignoresSafeArea())
     }
 
     private func recordSafeAreaTop(_ measured: CGFloat, geometry: ScreenGeometry) {
