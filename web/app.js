@@ -136,10 +136,12 @@
     }
 
     if (opts.cutout === 'island') {
-      const cw = 126 * dpr + strokePx * 2;
-      const ch = 37 * dpr + strokePx * 2;
+      // 向外微扩 1.5pt，避免白线被灵动岛物理黑色玻璃边缘压住
+      const padPx = Math.round(1.5 * dpr) + strokePx;
+      const cw = 126 * dpr + padPx * 2;
+      const ch = 37 * dpr + padPx * 2;
       const cx = (physW - cw) / 2;
-      const cy = Math.max(2, opts.cutoutYCss * dpr - strokePx);
+      const cy = Math.max(2, opts.cutoutYCss * dpr - padPx);
       strokeRoundedRect(c, cx, cy, cw, ch, ch / 2);
     } else if (opts.cutout === 'hole') {
       const r = 10 * dpr + strokePx;
@@ -380,8 +382,13 @@
   function resizeAndDrawPWA() {
     if (state.view !== 'pwa') return;
     const dpr = window.devicePixelRatio || 1;
-    const physW = Math.max(1, Math.round(window.innerWidth * dpr));
-    const physH = Math.max(1, Math.round(window.innerHeight * dpr));
+    // 修复 iOS 独立 PWA 下 window.innerHeight / 100dvh 会少算顶部安全区高度导致底边悬空的 WebKit 坑
+    const cssW = (isIOS && isStandalone) ? Math.max(window.innerWidth, window.screen.width) : window.innerWidth;
+    const cssH = (isIOS && isStandalone) ? Math.max(window.innerHeight, window.screen.height) : window.innerHeight;
+    canvas.style.width = `${cssW}px`;
+    canvas.style.height = `${cssH}px`;
+    const physW = Math.max(1, Math.round(cssW * dpr));
+    const physH = Math.max(1, Math.round(cssH * dpr));
     if (canvas.width !== physW || canvas.height !== physH) {
       canvas.width = physW;
       canvas.height = physH;

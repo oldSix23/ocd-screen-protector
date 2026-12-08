@@ -576,9 +576,10 @@ td a {
 
 #screen-canvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100vw;
-  height: 100dvh;
+  height: 100vh;
   z-index: 1;
   pointer-events: none;
 }
