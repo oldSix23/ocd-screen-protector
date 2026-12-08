@@ -38,9 +38,11 @@
 
 ### 立即使用（免费网页版即开即用 · 原生安装包去 Releases 下载）
 
-- 🌐 **免费在线网页版（PWA，无需安装，零门槛）**：  
+- 🌐 **产品官网 & 本机 1:1 校准原图生成器（免费在线）**：  
   👉 **https://oldsix23.github.io/ocd-screen-protector/**  
-  打开即用，支持物理像素轮廓、防误触、水平仪、中心对齐线、挡屏标尺、照气泡与 RGB 坏点验屏；iOS 点底部「分享 → 添加到主屏幕」即可去掉地址栏实现真全屏并支持离线使用。
+  - 一键直达 Android `.apk` / iOS `.ipa` 下载（自动识别当前设备高亮推荐）；
+  - 不方便装 App 时，可直接在浏览器本地按本机真实分辨率生成 **1:1 无损校准原图（PNG）**（支持对位轮廓图 & 挡屏标尺图），长按存入系统相册全屏打开即可严丝合缝贴膜；
+  - iOS 点「分享 → 添加到主屏幕」后，或 Android Chrome 进入真全屏后，同样支持无地址栏全屏 PWA 贴膜模式。
 - 📦 **原生安装包（追求硬件级真实 R 角、无弹窗音量键、自动提亮、离线语音与操作按钮）**：  
   👉 **[点击前往 Releases 页面直接下载最新版本](../../releases/latest)**
   - **Android（Android 8.0+，推荐 Android 12+）**：下载 `OCDScreenProtector-android.apk`（仅 **~930 KB**）直接点击安装；
@@ -57,7 +59,7 @@
 
 | 平台目录 | 技术栈 | 当前状态 | 安装包体积 | 核心原生能力 |
 | :--- | :--- | :--- | :--- | :--- |
-| `web/` | 纯静态 HTML/CSS/JS + PWA | **已上线（GitHub Pages）** | **~25 KB** | 零门槛即开即用、支持离线缓存、Canvas 物理像素描边、防误触与全套验屏 |
+| `web/` | 纯静态 HTML/CSS/JS + PWA | **已上线（GitHub Pages）** | **~30 KB** | 产品官网下载页 + 本机 1:1 真实分辨率 PNG 校准原图生成 + 无地址栏全屏 PWA |
 | `ios/` | SwiftUI + UIKit + AppIntents + Speech | **已完成（Releases 提供 `.ipa`）** | **~215 KB** | 连续曲率 Squircle R 角、无感锚点音量键、端侧离线语音口令、Action Button 快捷指令 |
 | `android/` | Kotlin + Jetpack Compose + R8 | **已完成（Releases 提供 `.apk`）** | **~932 KB** | Android 12+ 原生 `RoundedCorner` + `DisplayCutout.getCutoutPath()`、真正无弹窗音量键拦截 |
 | `ohos/` | ArkTS + ArkUI（Stage 模型） | **源码已完成** | ~1 MB | 原生 `@ohos.display.getCutoutInfo()` 与 `@kit.SensorServiceKit` |
