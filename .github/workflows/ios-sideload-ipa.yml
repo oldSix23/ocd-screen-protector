@@ -1,0 +1,96 @@
+name: Build iOS Unsigned IPA
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-sideload-ipa.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-sideload-ipa.yml"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Build channel (sideload or appstore)"
+        required: true
+        default: "sideload"
+        type: choice
+        options:
+          - sideload
+          - appstore
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Verify AppStore variant compiles cleanly
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project OCDScreenProtector.xcodeproj \
+            -scheme OCDScreenProtector-AppStore \
+            -configuration AppStore \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Archive selected channel (Unsigned)
+        working-directory: ios
+        env:
+          CHANNEL: ${{ github.event.inputs.channel || 'sideload' }}
+        run: |
+          set -o pipefail
+          if [ "$CHANNEL" = "appstore" ]; then
+            SCHEME="OCDScreenProtector-AppStore"
+            CONFIG="AppStore"
+          else
+            SCHEME="OCDScreenProtector-Sideload"
+            CONFIG="Sideload"
+          fi
+          echo "Archiving scheme=$SCHEME config=$CONFIG"
+          xcodebuild archive \
+            -project OCDScreenProtector.xcodeproj \
+            -scheme "$SCHEME" \
+            -configuration "$CONFIG" \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/OCDScreenProtector.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package Payload into Unsigned IPA
+        env:
+          CHANNEL: ${{ github.event.inputs.channel || 'sideload' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$RUNNER_TEMP/OCDScreenProtector.xcarchive/Products/Applications/OCDScreenProtector.app" "$RUNNER_TEMP/Payload/"
+          mkdir -p "$GITHUB_WORKSPACE/build-output"
+          IPA_NAME="OCDScreenProtector-${CHANNEL}-unsigned.ipa"
+          cd "$RUNNER_TEMP"
+          zip -r "$GITHUB_WORKSPACE/build-output/$IPA_NAME" Payload
+          ls -lh "$GITHUB_WORKSPACE/build-output/$IPA_NAME"
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCDScreenProtector-${{ github.event.inputs.channel || 'sideload' }}-ipa
+          path: build-output/*.ipa
+          retention-days: 30

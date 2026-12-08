@@ -1,0 +1,25 @@
+# Xcode & macOS
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+build/
+build-output/
+*.ipa
+*.xcarchive
+.DS_Store
+
+# Android (M2)
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+
+# HarmonyOS (M3)
+ohos/.hvigor/
+ohos/build/
+ohos/oh_modules/
+
+# IDE & Misc
+.idea/
+.vscode/
+*.log
