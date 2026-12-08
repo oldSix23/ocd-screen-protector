@@ -59,7 +59,7 @@
   const profile = detectScreenProfile();
 
   const state = {
-    view: isStandalone ? 'pwa' : 'landing', // 'landing' | 'pwa'
+    view: 'landing', // 始终以官网 + 1:1 原图生成器为默认视图；iOS 不启用被系统裁切的网页全屏贴膜
     pwaScreen: 'home', // 'home' | 'applying' | 'inspect'
     genType: 'outline', // 'outline' | 'ruler'
     colorKey: 'white',
@@ -330,7 +330,7 @@
   // ==================== FULLSCREEN PWA MODE ====================
   const landingView = document.getElementById('landing-view');
   const pwaAppView = document.getElementById('pwa-app-view');
-  const iosPwaModal = document.getElementById('ios-pwa-modal');
+  const btnLaunchPwa = document.getElementById('btn-launch-pwa');
   const canvas = document.getElementById('screen-canvas');
   const ctx = canvas.getContext('2d');
   const pwaHome = document.getElementById('pwa-home');
@@ -382,9 +382,8 @@
   function resizeAndDrawPWA() {
     if (state.view !== 'pwa') return;
     const dpr = window.devicePixelRatio || 1;
-    // 修复 iOS 独立 PWA 下 window.innerHeight / 100dvh 会少算顶部安全区高度导致底边悬空的 WebKit 坑
-    const cssW = (isIOS && isStandalone) ? Math.max(window.innerWidth, window.screen.width) : window.innerWidth;
-    const cssH = (isIOS && isStandalone) ? Math.max(window.innerHeight, window.screen.height) : window.innerHeight;
+    const cssW = window.innerWidth;
+    const cssH = window.innerHeight;
     canvas.style.width = `${cssW}px`;
     canvas.style.height = `${cssH}px`;
     const physW = Math.max(1, Math.round(cssW * dpr));
@@ -465,30 +464,19 @@
       : (isMobileTouch ? '建议调高屏幕亮度 · 双指静止长按 1 秒退出' : '桌面预览：空格显隐线条 · Esc 退出');
   }
 
-  // Launch PWA button on Landing Page
-  document.getElementById('btn-launch-pwa').addEventListener('click', async () => {
-    if (isIOS && !isStandalone) {
-      // Never show misaligned outline inside iOS Safari chrome!
-      iosPwaModal.classList.remove('hidden');
-      return;
-    }
+  // 能力裁剪：iOS 浏览器与主屏 PWA 均存在底部系统硬裁切与状态栏遮挡，直接隐藏网页全屏贴膜入口
+  if (isIOS) {
+    btnLaunchPwa.classList.add('hidden');
+  }
+
+  btnLaunchPwa.addEventListener('click', async () => {
+    if (isIOS) return;
     await requestFullscreenIfSupported();
     state.pwaScreen = 'home';
     pwaHome.classList.remove('hidden');
     applyingGuard.classList.add('hidden');
     inspectLayer.classList.add('hidden');
     switchToView('pwa');
-  });
-
-  document.getElementById('btn-modal-close').addEventListener('click', () => {
-    iosPwaModal.classList.add('hidden');
-  });
-  document.getElementById('btn-modal-go-gen').addEventListener('click', () => {
-    iosPwaModal.classList.add('hidden');
-    document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
-  });
-  iosPwaModal.addEventListener('click', (e) => {
-    if (e.target === iosPwaModal) iosPwaModal.classList.add('hidden');
   });
 
   document.getElementById('btn-back-landing').addEventListener('click', () => {

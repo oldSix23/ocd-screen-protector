@@ -42,7 +42,7 @@
   👉 **https://oldsix23.github.io/ocd-screen-protector/**  
   - 一键直达 Android `.apk` / iOS `.ipa` 下载（自动识别当前设备高亮推荐）；
   - 不方便装 App 时，可直接在浏览器本地按本机真实分辨率生成 **1:1 无损校准原图（PNG）**（支持对位轮廓图 & 挡屏标尺图），长按存入系统相册全屏打开即可严丝合缝贴膜；
-  - iOS 点「分享 → 添加到主屏幕」后，或 Android Chrome 进入真全屏后，同样支持无地址栏全屏 PWA 贴膜模式。
+  - Android Chrome / 桌面浏览器额外支持一键原生真全屏网页体验（iOS 因系统对网页 PWA 存在底部安全区硬裁切，自动隐藏该入口，推荐用 1:1 原图或原生 `.ipa`）。
 - 📦 **原生安装包（追求硬件级真实 R 角、无弹窗音量键、自动提亮、离线语音与操作按钮）**：  
   👉 **[点击前往 Releases 页面直接下载最新版本](../../releases/latest)**
   - **Android（Android 8.0+，推荐 Android 12+）**：下载 `OCDScreenProtector-android.apk`（仅 **~930 KB**）直接点击安装；
@@ -59,7 +59,7 @@
 
 | 平台目录 | 技术栈 | 当前状态 | 安装包体积 | 核心原生能力 |
 | :--- | :--- | :--- | :--- | :--- |
-| `web/` | 纯静态 HTML/CSS/JS + PWA | **已上线（GitHub Pages）** | **~30 KB** | 产品官网下载页 + 本机 1:1 真实分辨率 PNG 校准原图生成 + 无地址栏全屏 PWA |
+| `web/` | 纯静态 HTML/CSS/JS | **已上线（GitHub Pages）** | **~28 KB** | 产品官网下载页 + 本机 1:1 真实分辨率 PNG 校准原图生成 + Android/桌面真全屏体验 |
 | `ios/` | SwiftUI + UIKit + AppIntents + Speech | **已完成（Releases 提供 `.ipa`）** | **~215 KB** | 连续曲率 Squircle R 角、无感锚点音量键、端侧离线语音口令、Action Button 快捷指令 |
 | `android/` | Kotlin + Jetpack Compose + R8 | **已完成（Releases 提供 `.apk`）** | **~932 KB** | Android 12+ 原生 `RoundedCorner` + `DisplayCutout.getCutoutPath()`、真正无弹窗音量键拦截 |
 | `ohos/` | ArkTS + ArkUI（Stage 模型） | **源码已完成** | ~1 MB | 原生 `@ohos.display.getCutoutInfo()` 与 `@kit.SensorServiceKit` |

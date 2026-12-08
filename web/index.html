@@ -51,7 +51,7 @@
 
         <div class="hero-subactions">
           <a href="https://github.com/oldSix23/ocd-screen-protector/releases/latest" target="_blank" rel="noopener" class="link-muted">查看全部 Releases 与安装说明 →</a>
-          <button type="button" id="btn-launch-pwa" class="link-accent">进入全屏网页贴膜工具</button>
+          <button type="button" id="btn-launch-pwa" class="link-accent">浏览器全屏贴膜体验</button>
         </div>
       </section>
 
@@ -202,27 +202,7 @@
     </main>
   </div>
 
-  <!-- iOS 非 PWA 引导弹窗（避免在有地址栏的 Safari 里展示错位贴膜框） -->
-  <div id="ios-pwa-modal" class="modal-backdrop hidden">
-    <section class="modal-card" role="dialog" aria-modal="true" aria-label="开启真全屏提示">
-      <h3>iPhone 网页真全屏步骤</h3>
-      <p class="modal-desc">
-        普通 Safari 浏览器上下带有地址栏与工具栏，无法把轮廓线严丝合缝贴到物理屏幕边缘。只需一步即可去掉上下栏：
-      </p>
-      <ol class="modal-steps">
-        <li>点击 Safari 底部中央的 <strong>「分享」</strong> 图标；</li>
-        <li>向下滑动点击 <strong>「添加到主屏幕」</strong>；</li>
-        <li>从桌面新图标打开，即可无地址栏全屏进入贴膜模式。</li>
-      </ol>
-      <p class="modal-tip">不想添加到桌面？也可以直接用本页的 <strong>「1:1 高清校准图生成」</strong> 长按存相册，或下载仅 215 KB 的原生 iOS 侧载版。</p>
-      <div class="modal-actions">
-        <button type="button" id="btn-modal-go-gen" class="primary-btn">去生成 1:1 校准原图</button>
-        <button type="button" id="btn-modal-close" class="text-btn">知道了</button>
-      </div>
-    </section>
-  </div>
-
-  <!-- ==================== 模式二：真全屏 PWA 贴膜工具（仅主屏 PWA 或 Android 全屏后才展示） ==================== -->
+  <!-- ==================== 模式二：真全屏网页贴膜工具（仅 Android Chrome / 桌面真全屏环境可见） ==================== -->
   <div id="pwa-app-view" class="pwa-app-view hidden">
     <canvas id="screen-canvas" aria-hidden="true"></canvas>
 
