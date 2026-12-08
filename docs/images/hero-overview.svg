@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0E14"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221318"/>
+      <stop offset="100%" stop-color="#151015"/>
+    </linearGradient>
+    <linearGradient id="cardGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D211A"/>
+      <stop offset="100%" stop-color="#0B1412"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="400" rx="20" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="480" y="48" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="700">强迫症贴膜 · 痛点终结方案</text>
+  <text x="480" y="74" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">不用满网找机型图 · 擦屏不乱跳 · 零挡屏对齐 · 不到 0.2 MB 纯原生工具</text>
+
+  <!-- Left Card: Pain Points -->
+  <rect x="40" y="100" width="390" height="264" rx="16" fill="url(#cardRed)" stroke="#F87171" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="64" y="122" width="110" height="26" rx="13" fill="#F87171" fill-opacity="0.16"/>
+  <text x="119" y="140" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">传统贴膜痛点</text>
+
+  <text x="64" y="182" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600">1. 湿巾一擦屏幕就乱跳</text>
+  <text x="82" y="202" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">相册查看校准图时，擦屏或刮气泡极易误触退出或缩放</text>
+
+  <text x="64" y="236" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600">2. 满网找对应机型校准图</text>
+  <text x="82" y="256" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">静态图被压缩糊边、R 角和灵动岛位置对不上</text>
+
+  <text x="64" y="290" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600">3. 清灰、对位、验黑边割裂</text>
+  <text x="82" y="310" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">清完灰点亮屏幕看线又摸脏，贴完也不知道黑边挡没挡屏</text>
+
+  <text x="64" y="344" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">结果：贴歪返工、一边吃屏一边漏光、膜里进灰</text>
+
+  <!-- Arrow -->
+  <path d="M 448 232 L 498 232" stroke="#22FF88" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 488 222 L 502 232 L 488 242" fill="none" stroke="#22FF88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Card: Solution -->
+  <rect x="520" y="100" width="400" height="264" rx="16" fill="url(#cardGreen)" stroke="#22FF88" stroke-opacity="0.45" stroke-width="1.2"/>
+  <rect x="544" y="122" width="124" height="26" rx="13" fill="#22FF88" fill-opacity="0.16"/>
+  <text x="606" y="140" text-anchor="middle" fill="#22FF88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">强迫症贴膜解法</text>
+
+  <text x="544" y="182" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600">✓ 屏内防误触锁死，随便擦</text>
+  <text x="562" y="202" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">屏蔽单指点击与擦拭滑动，双指静止长按 1 秒安全退出</text>
+
+  <text x="544" y="236" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600">✓ 动态绘制真实 R 角 + 灵动岛轮廓</text>
+  <text x="562" y="256" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">按屏幕物理像素实时描边，紧贴 AA 显示区边缘不模糊</text>
+
+  <text x="544" y="290" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="600">✓ 一屏清灰对位 + 免手碰切纯黑</text>
+  <text x="562" y="310" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">99% 纯黑可直接清灰，按任意音量键秒隐线条查边角微尘</text>
+
+  <text x="544" y="344" fill="#22FF88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12">贴完自带 1/2/4/6/8px 挡屏标尺（实时换算 mm）与纯白照气泡</text>
+</svg>

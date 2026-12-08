@@ -5,7 +5,8 @@ import UIKit
 
 /// 仅在侧载构型（`SIDELOAD_BUILD`）编入：
 /// 监听任意音量键短按（或音量变化）显隐对位轮廓线，1.2 秒内连按 3 次退出贴膜模式。
-/// 退出后自动还原用户原始系统音量。
+/// 优化策略：以用户当前系统音量作为锚点，正常区间（12%~88%）进入时不改动音量、无音量跳变；
+/// 仅当处于 0% 静音底边或 100% 满音量顶边时，才微调一小格留出按键检测余量，退出时自动还原。
 @MainActor
 final class VolumeKeyTrigger {
     private let audioSession = AVAudioSession.sharedInstance()
@@ -13,7 +14,7 @@ final class VolumeKeyTrigger {
     private var hiddenVolumeView: MPVolumeView?
 
     private var savedInitialVolume: Float?
-    private let anchorVolume: Float = 0.5
+    private var anchorVolume: Float = 0.5
     private var ignoreUntilTime: TimeInterval = 0
     private var recentPressTimestamps: [TimeInterval] = []
     private var isRunning = false
@@ -35,14 +36,29 @@ final class VolumeKeyTrigger {
             // 音频会话激活失败时保持静默，不阻断贴膜主流程
         }
 
-        savedInitialVolume = audioSession.outputVolume
+        let initial = audioSession.outputVolume
+        savedInitialVolume = initial
+
+        // 仅在极端边界（静音或满音量）微移一小格，正常区间直接沿用原音量避免进入时突然跳音量
+        if initial < 0.12 {
+            anchorVolume = 0.12
+        } else if initial > 0.88 {
+            anchorVolume = 0.88
+        } else {
+            anchorVolume = initial
+        }
+
         mountHiddenVolumeView()
 
-        // 延迟极短时间等待 MPVolumeView 内部滑块初始化后将音量置中（0.5）
-        ignoreUntilTime = CACurrentMediaTime() + 0.35
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in
-            guard let self, self.isRunning else { return }
-            self.setSystemVolumeSilently(self.anchorVolume)
+        let needsBoundaryNudge = abs(initial - anchorVolume) > 0.005
+        if needsBoundaryNudge {
+            ignoreUntilTime = CACurrentMediaTime() + 0.35
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in
+                guard let self, self.isRunning else { return }
+                self.setSystemVolumeSilently(self.anchorVolume)
+            }
+        } else {
+            ignoreUntilTime = CACurrentMediaTime() + 0.12
         }
 
         volumeObservation = audioSession.observe(\.outputVolume, options: [.new]) { [weak self] _, change in
@@ -63,7 +79,9 @@ final class VolumeKeyTrigger {
         recentPressTimestamps.removeAll()
 
         if let original = savedInitialVolume {
-            setSystemVolumeSilently(original)
+            if abs(audioSession.outputVolume - original) > 0.005 {
+                setSystemVolumeSilently(original)
+            }
             savedInitialVolume = nil
         }
 
@@ -82,7 +100,7 @@ final class VolumeKeyTrigger {
         if now < ignoreUntilTime { return }
         if abs(newVolume - anchorVolume) < 0.005 { return }
 
-        // 立即回拉到中位，保证下次按音量+或音量-都一定有变化空间
+        // 触发后立即回拉到用户的锚点音量，保证连续按音量+或音量-都稳定可测
         ignoreUntilTime = now + 0.18
         setSystemVolumeSilently(anchorVolume)
 
