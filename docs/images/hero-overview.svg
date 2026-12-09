@@ -1,64 +1,303 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0B0E14"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
     <linearGradient id="cardRed" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#221318"/>
-      <stop offset="100%" stop-color="#151015"/>
+      <stop offset="0%" stop-color="#1F1218"/>
+      <stop offset="100%" stop-color="#120E14"/>
     </linearGradient>
     <linearGradient id="cardGreen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0D211A"/>
-      <stop offset="100%" stop-color="#0B1412"/>
+      <stop offset="0%" stop-color="#0C221A"/>
+      <stop offset="100%" stop-color="#0B1313"/>
     </linearGradient>
+    <linearGradient id="glassGlare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.08"/>
+    </linearGradient>
+    <radialGradient id="dustHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="22%" stop-color="#E2E8F0" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#94A3B8" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="whiteEdgeLift" cx="25%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#CBD5E1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="clipScreen1">
+      <rect x="36" y="62" width="144" height="270" rx="22"/>
+    </clipPath>
+    <clipPath id="clipLoupe1">
+      <circle cx="152" cy="184" r="42"/>
+    </clipPath>
+    <clipPath id="clipScreen2">
+      <rect x="36" y="62" width="144" height="270" rx="22"/>
+    </clipPath>
+    <clipPath id="clipScreen3">
+      <rect x="36" y="62" width="144" height="270" rx="22"/>
+    </clipPath>
+    <clipPath id="clipScreen4">
+      <rect x="36" y="62" width="144" height="270" rx="22"/>
+    </clipPath>
+    <clipPath id="clipLoupe4">
+      <circle cx="152" cy="184" r="42"/>
+    </clipPath>
   </defs>
 
-  <rect width="960" height="440" rx="20" fill="url(#bg)"/>
+  <rect width="960" height="560" rx="20" fill="url(#bg)"/>
 
   <!-- Header -->
-  <text x="480" y="46" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="700">强迫症贴膜 · 全场景贴膜与开箱验屏工具</text>
-  <text x="480" y="72" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">黑边膜防挡屏 · 无黑边/水凝膜防贴歪 · UV 胶膜防流偏 · 开箱查坏点气泡 · 三端纯原生不到 1 MB</text>
+  <text x="480" y="42" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">你以为贴好了，其实每天都在忍受这些细节翻车</text>
+  <text x="480" y="66" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13">左右偏 0.5mm 切掉半个字 · 微微斜 1.5° 顶壳起白边 · 擦灰误触乱跳 —— 对比「强迫症贴膜」的 0.0mm 零挡屏对齐</text>
 
-  <!-- Left Card: Pain Points -->
-  <rect x="36" y="96" width="402" height="308" rx="16" fill="url(#cardRed)" stroke="#F87171" stroke-opacity="0.35" stroke-width="1.2"/>
-  <rect x="60" y="116" width="114" height="26" rx="13" fill="#F87171" fill-opacity="0.16"/>
-  <text x="117" y="134" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">自己贴膜的常见痛点</text>
+  <!-- ========================================================================= -->
+  <!-- PANEL 1: SHIFTED LEFT/RIGHT -> CONTENT SLICED OFF BY BLACK BEZEL          -->
+  <!-- ========================================================================= -->
+  <g transform="translate(24, 86)">
+    <rect x="0" y="0" width="216" height="450" rx="16" fill="url(#cardRed)" stroke="#F87171" stroke-opacity="0.38" stroke-width="1.2"/>
 
-  <text x="60" y="174" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">1. 湿巾一擦屏幕乱跳，清完灰一碰又脏</text>
-  <text x="76" y="194" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">相册看对位图极易误触退出；切纯黑查灰又要摸玻璃</text>
+    <rect x="14" y="14" width="60" height="22" rx="11" fill="#EF4444" fill-opacity="0.22"/>
+    <text x="44" y="29" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">翻车 01</text>
+    <text x="82" y="29" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">偏 0.5mm 切掉字</text>
 
-  <text x="60" y="226" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">2. 满网找机型图，黑边膜贴完依然吃屏</text>
-  <text x="76" y="246" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">静态图压缩糊边、R 角与挖孔不准，不知道挡了多少像素</text>
+    <!-- Phone Body (centered at x=108) -->
+    <rect x="32" y="58" width="152" height="278" rx="25" fill="#0A0C10" stroke="#475569" stroke-width="2.5"/>
 
-  <text x="60" y="278" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">3. 无黑边膜 / 水凝膜容易贴斜顶壳</text>
-  <text x="76" y="298" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">透明膜缺少居中参照，稍斜一点一边露缝一边顶手机壳</text>
+    <g clip-path="url(#clipScreen1)">
+      <rect x="36" y="62" width="144" height="270" fill="#F8FAFC"/>
+      <text x="43" y="79" fill="#0F172A" font-family="-apple-system, sans-serif" font-size="9" font-weight="700">09:41</text>
+      <rect x="87" y="70" width="42" height="11" rx="5.5" fill="#0F172A"/>
+      <rect x="157" y="72" width="15" height="7" rx="2" fill="#0F172A"/>
 
-  <text x="60" y="330" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">4. UV 胶膜桌面不平流偏 &amp; 新机验屏麻烦</text>
-  <text x="76" y="350" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">桌面微斜胶水流进听筒；验坏点、照气泡、测黑边要装好几个 App</text>
+      <line x1="36" y1="88" x2="180" y2="88" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="39" y="106" fill="#2563EB" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">&lt; 返回</text>
+      <text x="110" y="106" text-anchor="middle" fill="#0F172A" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">阅读正文</text>
 
-  <text x="60" y="384" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">结果：贴歪返工、一边吃屏一边漏光、膜里进灰气泡</text>
+      <!-- Real text rows near left edge (visibly sliced by shifted black bezel!) -->
+      <text x="38" y="132" fill="#0F172A" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700">今天新贴的钢化膜</text>
+      <text x="38" y="151" fill="#334155" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">看着好像挺正，结果</text>
+      <text x="38" y="168" fill="#334155" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">最左边一列字全被黑</text>
+      <text x="38" y="185" fill="#334155" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">边切掉了一截，返回</text>
+      <text x="38" y="202" fill="#334155" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">箭头也只剩一半……</text>
 
-  <!-- Arrow -->
-  <path d="M 454 250 L 502 250" stroke="#22FF88" stroke-width="3" stroke-linecap="round"/>
-  <path d="M 492 240 L 506 250 L 492 260" fill="none" stroke="#22FF88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="38" y="220" width="136" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="40" y="240" fill="#0F172A" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">显示与亮度</text>
+      <rect x="38" y="258" width="136" height="32" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="40" y="278" fill="#0F172A" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">通知与状态栏</text>
+      <rect x="38" y="296" width="136" height="28" rx="7" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="40" y="314" fill="#0F172A" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5">通用设置</text>
 
-  <!-- Right Card: Solution -->
-  <rect x="520" y="96" width="404" height="308" rx="16" fill="url(#cardGreen)" stroke="#22FF88" stroke-opacity="0.45" stroke-width="1.2"/>
-  <rect x="544" y="116" width="124" height="26" rx="13" fill="#22FF88" fill-opacity="0.16"/>
-  <text x="606" y="134" text-anchor="middle" fill="#22FF88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">强迫症贴膜一站解决</text>
+      <!-- Shifted black bezel encroaching 10px on LEFT, slicing text! -->
+      <rect x="36" y="62" width="10" height="270" fill="#050608"/>
+      <!-- Uneven bright light-leak seam on RIGHT -->
+      <rect x="174" y="62" width="6" height="270" fill="#FEF08A" fill-opacity="0.58"/>
+      <line x1="174" y1="62" x2="174" y2="332" stroke="#EF4444" stroke-width="1" stroke-dasharray="3 2"/>
+    </g>
 
-  <text x="544" y="174" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">✓ 屏内防误触锁死 + 免触碰秒切纯黑</text>
-  <text x="560" y="194" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">随便擦不乱跳；按音量键 / 离线语音 / 敲桌面 / 操作按钮显隐线条</text>
+    <circle cx="46" cy="180" r="14" fill="none" stroke="#EF4444" stroke-width="1.8"/>
+    <line x1="59" y1="174" x2="112" y2="164" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <line x1="59" y1="186" x2="112" y2="202" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="3 2"/>
 
-  <text x="544" y="226" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">✓ 动态读取全机型真实 R 角与挖孔轮廓</text>
-  <text x="560" y="246" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">真物理像素实时描边，紧贴 AA 区边缘，支持黑边膜零挡屏校准</text>
+    <!-- Right-edge leak callout -->
+    <rect x="122" y="292" width="84" height="20" rx="5" fill="#7F1D1D" stroke="#F87171" stroke-width="1"/>
+    <text x="164" y="306" text-anchor="middle" fill="#FECACA" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="600">右侧漏光白缝</text>
 
-  <text x="544" y="278" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">✓ 可选中心十字虚线 + 高精度水平仪</text>
-  <text x="560" y="298" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">无黑边/水凝膜中轴对正不贴斜；UV 膜放平 0.0° 绿锁防溢胶</text>
+    <!-- Magnifier Loupe (2.5x Zoom showing sliced characters) -->
+    <circle cx="152" cy="184" r="44" fill="#0B0E14" stroke="#EF4444" stroke-width="2.5"/>
+    <g clip-path="url(#clipLoupe1)">
+      <rect x="108" y="140" width="88" height="88" fill="#F8FAFC"/>
+      <text x="122" y="168" fill="#2563EB" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">&lt; 返</text>
+      <text x="122" y="196" fill="#0F172A" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700">今天</text>
+      <text x="122" y="220" fill="#334155" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19">边切</text>
+      <rect x="108" y="140" width="26" height="88" fill="#050608"/>
+      <line x1="134" y1="140" x2="134" y2="228" stroke="#EF4444" stroke-width="2" stroke-dasharray="4 3"/>
+    </g>
+    <rect x="106" y="224" width="92" height="19" rx="9.5" fill="#DC2626"/>
+    <text x="152" y="237" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="700">黑边硬切半个字</text>
 
-  <text x="544" y="330" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600">✓ 开箱验屏 + 贴后定量验收三合一</text>
-  <text x="560" y="350" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">1/2/4/6/8px 挡屏尺（实时换算 mm）+ 纯白照气泡 + 黑/RGB/灰验坏点</text>
+    <text x="108" y="362" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">看着没歪，其实偏了一边</text>
+    <text x="108" y="382" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">贴膜只偏 0.5mm，文字与返回</text>
+    <text x="108" y="398" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">按钮就被黑边截断，对侧漏光</text>
+    <rect x="14" y="414" width="188" height="22" rx="6" fill="#EF4444" fill-opacity="0.14"/>
+    <text x="108" y="429" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600">× 每次看内容都像被裁了一刀</text>
+  </g>
 
-  <text x="544" y="384" fill="#22FF88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5">开箱即用零配置 · 当前设备不支持的功能自动隐藏不干扰</text>
+  <!-- ========================================================================= -->
+  <!-- PANEL 2: TILTED 1.5 DEG -> TOP-LEFT CASE LIFT & OPPOSITE WEDGE GAP        -->
+  <!-- ========================================================================= -->
+  <g transform="translate(256, 86)">
+    <rect x="0" y="0" width="216" height="450" rx="16" fill="url(#cardRed)" stroke="#F87171" stroke-opacity="0.38" stroke-width="1.2"/>
+
+    <rect x="14" y="14" width="60" height="22" rx="11" fill="#EF4444" fill-opacity="0.22"/>
+    <text x="44" y="29" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">翻车 02</text>
+    <text x="82" y="29" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">微微斜了 1.5°</text>
+
+    <!-- Phone Body -->
+    <rect x="32" y="58" width="152" height="278" rx="25" fill="#0A0C10" stroke="#475569" stroke-width="2.5"/>
+
+    <g clip-path="url(#clipScreen2)">
+      <rect x="36" y="62" width="144" height="270" fill="#F1F5F9"/>
+      <text x="46" y="79" fill="#0F172A" font-family="-apple-system, sans-serif" font-size="9" font-weight="700">09:41</text>
+      <rect x="87" y="70" width="42" height="11" rx="5.5" fill="#0F172A"/>
+
+      <!-- Straight UI cards acting as horizontal/vertical reference -->
+      <rect x="46" y="96" width="124" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="54" y="106" width="70" height="6" rx="3" fill="#94A3B8"/>
+      <rect x="54" y="118" width="96" height="5" rx="2.5" fill="#CBD5E1"/>
+
+      <rect x="46" y="142" width="124" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="54" y="152" width="84" height="6" rx="3" fill="#94A3B8"/>
+      <rect x="54" y="164" width="106" height="5" rx="2.5" fill="#CBD5E1"/>
+      <rect x="54" y="176" width="66" height="5" rx="2.5" fill="#CBD5E1"/>
+
+      <rect x="46" y="206" width="124" height="54" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="54" y="216" width="90" height="6" rx="3" fill="#94A3B8"/>
+      <rect x="54" y="228" width="104" height="5" rx="2.5" fill="#CBD5E1"/>
+      <rect x="54" y="240" width="76" height="5" rx="2.5" fill="#CBD5E1"/>
+
+      <rect x="46" y="270" width="124" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="54" y="282" width="76" height="6" rx="3" fill="#94A3B8"/>
+      <rect x="54" y="294" width="98" height="5" rx="2.5" fill="#CBD5E1"/>
+
+      <!-- Crooked screen protector rotated -3.0 deg (top-left hits bezel, bottom-left & top-right expose wedge gap!) -->
+      <g transform="rotate(-3.0 108 197)">
+        <rect x="37" y="63" width="142" height="268" rx="21" fill="url(#glassGlare)" stroke="#0F172A" stroke-width="6.5"/>
+        <rect x="40" y="66" width="136" height="262" rx="18" fill="none" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity="0.88"/>
+      </g>
+
+      <!-- Top-left bezel collision -> milky lifted white edge bubble -->
+      <ellipse cx="44" cy="79" rx="13" ry="20" fill="url(#whiteEdgeLift)"/>
+      <path d="M 37 66 Q 49 76 40 94" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.92"/>
+
+      <!-- Top-right & Bottom-left widening diagonal wedge gaps (geometrically accurate!) -->
+      <polygon points="180,62 180,152 168,62" fill="#EF4444" fill-opacity="0.28"/>
+      <polygon points="36,242 36,332 49,332" fill="#EF4444" fill-opacity="0.30"/>
+    </g>
+
+    <!-- Callout 1: Top-left lifted white edge (positioned cleanly below bubble with pointer) -->
+    <line x1="44" y1="92" x2="54" y2="114" stroke="#F87171" stroke-width="1.2"/>
+    <rect x="10" y="114" width="94" height="20" rx="5" fill="#7F1D1D" stroke="#F87171" stroke-width="1"/>
+    <text x="57" y="128" text-anchor="middle" fill="#FECACA" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="700">左上顶壳起白边</text>
+
+    <!-- Callout 2: Bottom-left diagonal wedge gap (with pointer to wedge) -->
+    <line x1="43" y1="308" x2="72" y2="294" stroke="#F87171" stroke-width="1.2"/>
+    <rect x="72" y="282" width="104" height="20" rx="5" fill="#7F1D1D" stroke="#F87171" stroke-width="1"/>
+    <text x="124" y="296" text-anchor="middle" fill="#FECACA" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="700">斜缝越来越宽积灰</text>
+
+    <text x="108" y="362" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">远看挺正，亮屏越看越歪</text>
+    <text x="108" y="382" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">息屏盲贴或透明膜没中轴参照</text>
+    <text x="108" y="398" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">斜 1.5° 就一边顶壳、一边露缝</text>
+    <rect x="14" y="414" width="188" height="22" rx="6" fill="#EF4444" fill-opacity="0.14"/>
+    <text x="108" y="429" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600">× 打开白色页面强迫症瞬间崩溃</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- PANEL 3: PHOTO GALLERY WIPE MIS-TOUCH + TRAPPED DUST BUBBLE               -->
+  <!-- ========================================================================= -->
+  <g transform="translate(488, 86)">
+    <rect x="0" y="0" width="216" height="450" rx="16" fill="url(#cardRed)" stroke="#F87171" stroke-opacity="0.38" stroke-width="1.2"/>
+
+    <rect x="14" y="14" width="60" height="22" rx="11" fill="#EF4444" fill-opacity="0.22"/>
+    <text x="44" y="29" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">翻车 03</text>
+    <text x="82" y="29" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">擦屏乱跳又进灰</text>
+
+    <!-- Phone Body -->
+    <rect x="32" y="58" width="152" height="278" rx="25" fill="#0A0C10" stroke="#475569" stroke-width="2.5"/>
+
+    <g clip-path="url(#clipScreen3)">
+      <rect x="36" y="62" width="144" height="270" fill="#111827"/>
+
+      <rect x="36" y="62" width="144" height="34" fill="#1E293B"/>
+      <text x="46" y="84" fill="#60A5FA" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">&lt; 相册</text>
+      <text x="110" y="84" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">网图对位.jpg</text>
+
+      <!-- Reference image shrunk & dragged sideways by wipe -->
+      <g transform="translate(16, 18) rotate(5 108 196)">
+        <rect x="46" y="96" width="118" height="178" rx="14" fill="#050608" stroke="#F87171" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="105" y="138" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10">一擦就缩回滑走!</text>
+      </g>
+
+      <!-- Trapped dust speck with white halo ring -->
+      <circle cx="96" cy="214" r="22" fill="url(#dustHalo)"/>
+      <circle cx="96" cy="214" r="10" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.72"/>
+      <circle cx="96" cy="214" r="2.2" fill="#FFFFFF"/>
+
+      <!-- Wipe motion swipe trail -->
+      <path d="M 62 156 Q 108 138 150 164" fill="none" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+      <circle cx="150" cy="164" r="7" fill="#EF4444" fill-opacity="0.35" stroke="#FCA5A5" stroke-width="1.5"/>
+
+      <rect x="36" y="294" width="144" height="38" fill="#1E293B"/>
+      <text x="60" y="316" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">分享</text>
+      <text x="108" y="316" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">编辑</text>
+      <text x="156" y="316" text-anchor="middle" fill="#F87171" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5">删除</text>
+    </g>
+
+    <line x1="106" y1="214" x2="112" y2="210" stroke="#F87171" stroke-width="1.2"/>
+    <rect x="108" y="198" width="98" height="20" rx="5" fill="#7F1D1D" stroke="#F87171" stroke-width="1"/>
+    <text x="157" y="212" text-anchor="middle" fill="#FECACA" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="700">1 颗微尘 = 1 个大泡</text>
+
+    <text x="108" y="362" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">擦屏乱跳，切图手一碰又脏</text>
+    <text x="108" y="382" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">用相册看对位图一擦就退出；</text>
+    <text x="108" y="398" text-anchor="middle" fill="#94A3B8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">想切黑屏查灰，一摸又落灰</text>
+    <rect x="14" y="414" width="188" height="22" rx="6" fill="#EF4444" fill-opacity="0.14"/>
+    <text x="108" y="429" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600">× 手忙脚乱返工，废掉好几张膜</text>
+  </g>
+
+  <!-- ========================================================================= -->
+  <!-- PANEL 4: OCD SCREEN PROTECTOR CURE -> 0.0mm ZERO OCCLUSION & SYMMETRY     -->
+  <!-- ========================================================================= -->
+  <g transform="translate(720, 86)">
+    <rect x="0" y="0" width="216" height="450" rx="16" fill="url(#cardGreen)" stroke="#22FF88" stroke-opacity="0.58" stroke-width="1.5"/>
+
+    <rect x="14" y="14" width="72" height="22" rx="11" fill="#22FF88" fill-opacity="0.20"/>
+    <text x="50" y="29" text-anchor="middle" fill="#22FF88" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700">强迫症贴膜</text>
+    <text x="94" y="29" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">0.0mm 精准落位</text>
+
+    <!-- Phone Body -->
+    <rect x="32" y="58" width="152" height="278" rx="25" fill="#000000" stroke="#22FF88" stroke-opacity="0.55" stroke-width="2.5"/>
+
+    <g clip-path="url(#clipScreen4)">
+      <rect x="36" y="62" width="144" height="270" fill="#000000"/>
+      <rect x="37.5" y="63.5" width="141" height="267" rx="20.5" fill="none" stroke="#22FF88" stroke-width="1.6"/>
+      <rect x="87" y="70" width="42" height="11" rx="5.5" fill="#000000" stroke="#22FF88" stroke-width="1.2"/>
+      <!-- Center dashed symmetry axis -->
+      <line x1="108" y1="88" x2="108" y2="326" stroke="#22FF88" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="42" y1="197" x2="174" y2="197" stroke="#22FF88" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="4 4"/>
+      <!-- Center level lock ring -->
+      <circle cx="108" cy="197" r="14" fill="none" stroke="#22FF88" stroke-opacity="0.55" stroke-width="1.2"/>
+      <circle cx="108" cy="197" r="4.5" fill="#22FF88"/>
+      <text x="108" y="224" text-anchor="middle" fill="#22FF88" font-family="monospace" font-size="9" font-weight="700">0.0° 已水平</text>
+
+      <rect x="52" y="294" width="112" height="22" rx="11" fill="#22FF88" fill-opacity="0.14" stroke="#22FF88" stroke-opacity="0.35"/>
+      <text x="108" y="309" text-anchor="middle" fill="#D1FAE5" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="600">屏内防误触 · 随便擦</text>
+    </g>
+
+    <circle cx="40" cy="180" r="12" fill="none" stroke="#22FF88" stroke-width="1.8"/>
+    <line x1="52" y1="175" x2="112" y2="164" stroke="#22FF88" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <line x1="52" y1="185" x2="112" y2="202" stroke="#22FF88" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+    <!-- Green Verification Loupe (2.5x Zoom showing ZERO slicing) -->
+    <circle cx="152" cy="184" r="44" fill="#0B0E14" stroke="#22FF88" stroke-width="2.5"/>
+    <g clip-path="url(#clipLoupe4)">
+      <rect x="108" y="140" width="88" height="88" fill="#F8FAFC"/>
+      <text x="132" y="168" fill="#2563EB" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">&lt; 返</text>
+      <text x="132" y="196" fill="#0F172A" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">今天</text>
+      <text x="132" y="220" fill="#334155" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18">清晰</text>
+      <rect x="108" y="140" width="16" height="88" fill="#050608"/>
+      <line x1="125" y1="140" x2="125" y2="228" stroke="#22FF88" stroke-width="2.5"/>
+    </g>
+    <rect x="100" y="224" width="104" height="19" rx="9.5" fill="#16A34A"/>
+    <text x="152" y="237" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="700">✓ 1px 线可见零挡屏</text>
+
+    <text x="108" y="362" text-anchor="middle" fill="#22FF88" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700">四边对称，字迹完整不裁切</text>
+    <text x="108" y="382" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">真 R 角贴边轮廓 + 中心十字虚线</text>
+    <text x="108" y="398" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11">免碰切纯黑查灰 · 贴后标尺验挡屏</text>
+    <rect x="14" y="414" width="188" height="22" rx="6" fill="#22FF88" fill-opacity="0.18"/>
+    <text x="108" y="429" text-anchor="middle" fill="#22FF88" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700">✓ 一次贴正，强迫症极度舒适</text>
+  </g>
 </svg>
